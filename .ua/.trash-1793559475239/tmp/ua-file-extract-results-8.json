@@ -1,0 +1,346 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/app/student/results/[id]/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 26,
+      "functions": [
+        {
+          "name": "ResultPage",
+          "startLine": 17,
+          "endLine": 31,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ResultPage",
+          "line": 17,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/student/tryouts/[id]/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "TryoutDetailPage",
+          "startLine": 3,
+          "endLine": 6,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TryoutDetailPage",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/student/tryouts/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 4,
+      "functions": [
+        {
+          "name": "TryoutCatalogPage",
+          "startLine": 3,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TryoutCatalogPage",
+          "line": 3,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/teacher/assignments/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 23,
+      "functions": [
+        {
+          "name": "TeacherAssignmentsPage",
+          "startLine": 15,
+          "endLine": 28,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TeacherAssignmentsPage",
+          "line": 15,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/teacher/dashboard/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 99,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "TeacherDashboardPage_103022400061",
+          "startLine": 8,
+          "endLine": 99,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TeacherDashboardPage_103022400061",
+          "line": 8,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TeacherDashboardPage_103022400061",
+          "callee": "useState",
+          "lineNumber": 9
+        },
+        {
+          "caller": "TeacherDashboardPage_103022400061",
+          "callee": "getTeacherStats_103022400061",
+          "lineNumber": 9
+        },
+        {
+          "caller": "TeacherDashboardPage_103022400061",
+          "callee": "classes.map",
+          "lineNumber": 71
+        },
+        {
+          "caller": "TeacherDashboardPage_103022400061",
+          "callee": "assignments.map",
+          "lineNumber": 88
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/teacher/grading/[id]/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 124,
+      "nonEmptyLines": 116,
+      "functions": [
+        {
+          "name": "GradingDetailPage_103022400061",
+          "startLine": 7,
+          "endLine": 124,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GradingDetailPage_103022400061",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "useParams",
+          "lineNumber": 8
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "useRouter",
+          "lineNumber": 9
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "useState",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "getSubmissionById_103022400061",
+          "lineNumber": 12
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "useState",
+          "lineNumber": 13
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "getSubmissionById_103022400061",
+          "lineNumber": 14
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "useState",
+          "lineNumber": 17
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "getSubmissionById_103022400061",
+          "lineNumber": 18
+        },
+        {
+          "caller": "handleSubmit_103022400061",
+          "callee": "e.preventDefault",
+          "lineNumber": 23
+        },
+        {
+          "caller": "handleSubmit_103022400061",
+          "callee": "saveEssayGrade_103022400061",
+          "lineNumber": 25
+        },
+        {
+          "caller": "handleSubmit_103022400061",
+          "callee": "router.push",
+          "lineNumber": 26
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "router.push",
+          "lineNumber": 37
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "router.push",
+          "lineNumber": 56
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "setScore_103022400061",
+          "lineNumber": 89
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "setFeedback_103022400061",
+          "lineNumber": 99
+        },
+        {
+          "caller": "GradingDetailPage_103022400061",
+          "callee": "router.push",
+          "lineNumber": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/app/teacher/grading/page.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 73,
+      "nonEmptyLines": 69,
+      "functions": [
+        {
+          "name": "GradingListPage_103022400061",
+          "startLine": 7,
+          "endLine": 73,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GradingListPage_103022400061",
+          "line": 7,
+          "isDefault": true
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "GradingListPage_103022400061",
+          "callee": "useState",
+          "lineNumber": 8
+        },
+        {
+          "caller": "GradingListPage_103022400061",
+          "callee": "getSubmissions_103022400061",
+          "lineNumber": 8
+        },
+        {
+          "caller": "GradingListPage_103022400061",
+          "callee": "useRouter",
+          "lineNumber": 9
+        },
+        {
+          "caller": "GradingListPage_103022400061",
+          "callee": "submissions.map",
+          "lineNumber": 38
+        },
+        {
+          "caller": "GradingListPage_103022400061",
+          "callee": "router.push",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

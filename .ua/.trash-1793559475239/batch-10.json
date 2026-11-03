@@ -1,0 +1,70 @@
+{
+  "nodes": [
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Panduan proyek yang memuat cara menjalankan, pembagian UTS frontend/UAS backend, arsitektur 27 layar dan standar tim. Masih berisi penanda konflik merge antara petunjuk Docker/Bun lama dan dokumentasi frontend terbaru.",
+      "tags": [
+        "dokumentasi",
+        "konflik-merge",
+        "panduan"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:compose.yml",
+      "type": "service",
+      "name": "compose.yml",
+      "filePath": "compose.yml",
+      "summary": "Orkestrasi tiga layanan: web hasil build lokal, PostgreSQL dengan volume persisten, dan cache Valkey; web bergantung pada database serta cache. Konfigurasi ini belum membuktikan fitur frontend telah tersambung ke backend.",
+      "tags": [
+        "docker-compose",
+        "database",
+        "cache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:example.env",
+      "type": "config",
+      "name": "example.env",
+      "filePath": "example.env",
+      "summary": "Contoh variabel DATABASE_URL untuk koneksi PostgreSQL yang digunakan konfigurasi database; nilai kredensial tidak disalin ke graf.",
+      "tags": [
+        "konfigurasi",
+        "database",
+        "lingkungan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:jsconfig.json",
+      "type": "config",
+      "name": "jsconfig.json",
+      "filePath": "jsconfig.json",
+      "summary": "Memetakan alias @/* ke akar proyek melalui ./* sehingga impor @/src/... menunjuk folder src di akar repositori.",
+      "tags": [
+        "konfigurasi",
+        "alias",
+        "javascript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Manifest aplikasi Next.js dan React dengan Tailwind CSS v4, PostgreSQL dan Drizzle ORM. Menyediakan perintah dev/build/start/lint dan migrasi database, tetapi tidak mendefinisikan perintah test yang disebut dokumentasi.",
+      "tags": [
+        "konfigurasi",
+        "dependensi",
+        "build"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

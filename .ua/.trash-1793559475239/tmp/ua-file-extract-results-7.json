@@ -1,0 +1,1312 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/features/cbt/components/TryoutDetail.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 53,
+      "functions": [
+        {
+          "name": "TryoutDetail",
+          "startLine": 7,
+          "endLine": 60,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TryoutDetail",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TryoutDetail",
+          "callee": "useState",
+          "lineNumber": 8
+        },
+        {
+          "caller": "TryoutDetail",
+          "callee": "tryouts.find",
+          "lineNumber": 9
+        },
+        {
+          "caller": "TryoutDetail",
+          "callee": "setSetuju",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/questions/actions.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 100,
+      "functions": [
+        {
+          "name": "getTeacherStats_103022400061",
+          "startLine": 3,
+          "endLine": 13,
+          "params": []
+        },
+        {
+          "name": "getSubmissions_103022400061",
+          "startLine": 41,
+          "endLine": 56,
+          "params": []
+        },
+        {
+          "name": "getSubmissionById_103022400061",
+          "startLine": 58,
+          "endLine": 61,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "saveEssayGrade_103022400061",
+          "startLine": 63,
+          "endLine": 81,
+          "params": [
+            "submissionId",
+            "score",
+            "feedback"
+          ]
+        },
+        {
+          "name": "getStudentsForMembership_103022400061",
+          "startLine": 83,
+          "endLine": 99,
+          "params": []
+        },
+        {
+          "name": "toggleMembership_103022400061",
+          "startLine": 101,
+          "endLine": 114,
+          "params": [
+            "studentId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "getTeacherStats_103022400061",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "getSubmissions_103022400061",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "getSubmissionById_103022400061",
+          "line": 58,
+          "isDefault": false
+        },
+        {
+          "name": "saveEssayGrade_103022400061",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "getStudentsForMembership_103022400061",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "toggleMembership_103022400061",
+          "line": 101,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getTeacherStats_103022400061",
+          "callee": "getSubmissions_103022400061",
+          "lineNumber": 4
+        },
+        {
+          "caller": "getTeacherStats_103022400061",
+          "callee": "submissions.filter",
+          "lineNumber": 5
+        },
+        {
+          "caller": "getTeacherStats_103022400061",
+          "callee": "Array.isArray",
+          "lineNumber": 9
+        },
+        {
+          "caller": "getTeacherStats_103022400061",
+          "callee": "Array.isArray",
+          "lineNumber": 10
+        },
+        {
+          "caller": "getTeacherStats_103022400061",
+          "callee": "Array.isArray",
+          "lineNumber": 11
+        },
+        {
+          "caller": "getSubmissions_103022400061",
+          "callee": "window.localStorage.getItem",
+          "lineNumber": 44
+        },
+        {
+          "caller": "getSubmissions_103022400061",
+          "callee": "JSON.parse",
+          "lineNumber": 47
+        },
+        {
+          "caller": "getSubmissions_103022400061",
+          "callee": "Array.isArray",
+          "lineNumber": 48
+        },
+        {
+          "caller": "getSubmissions_103022400061",
+          "callee": "window.localStorage.setItem",
+          "lineNumber": 54
+        },
+        {
+          "caller": "getSubmissions_103022400061",
+          "callee": "JSON.stringify",
+          "lineNumber": 54
+        },
+        {
+          "caller": "getSubmissionById_103022400061",
+          "callee": "getSubmissions_103022400061",
+          "lineNumber": 59
+        },
+        {
+          "caller": "getSubmissionById_103022400061",
+          "callee": "submissions.find",
+          "lineNumber": 60
+        },
+        {
+          "caller": "saveEssayGrade_103022400061",
+          "callee": "getSubmissions_103022400061",
+          "lineNumber": 64
+        },
+        {
+          "caller": "saveEssayGrade_103022400061",
+          "callee": "submissions.map",
+          "lineNumber": 65
+        },
+        {
+          "caller": "saveEssayGrade_103022400061",
+          "callee": "Number",
+          "lineNumber": 69
+        },
+        {
+          "caller": "saveEssayGrade_103022400061",
+          "callee": "window.localStorage.setItem",
+          "lineNumber": 78
+        },
+        {
+          "caller": "saveEssayGrade_103022400061",
+          "callee": "JSON.stringify",
+          "lineNumber": 78
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "Array.isArray",
+          "lineNumber": 84
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "users.filter",
+          "lineNumber": 84
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "window.localStorage.getItem",
+          "lineNumber": 87
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "JSON.parse",
+          "lineNumber": 90
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "Array.isArray",
+          "lineNumber": 91
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "window.localStorage.setItem",
+          "lineNumber": 97
+        },
+        {
+          "caller": "getStudentsForMembership_103022400061",
+          "callee": "JSON.stringify",
+          "lineNumber": 97
+        },
+        {
+          "caller": "toggleMembership_103022400061",
+          "callee": "getStudentsForMembership_103022400061",
+          "lineNumber": 102
+        },
+        {
+          "caller": "toggleMembership_103022400061",
+          "callee": "students.map",
+          "lineNumber": 103
+        },
+        {
+          "caller": "toggleMembership_103022400061",
+          "callee": "window.localStorage.setItem",
+          "lineNumber": 111
+        },
+        {
+          "caller": "toggleMembership_103022400061",
+          "callee": "JSON.stringify",
+          "lineNumber": 111
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/student/components/OnboardingForm.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 202,
+      "nonEmptyLines": 181,
+      "functions": [
+        {
+          "name": "OnboardingForm",
+          "startLine": 17,
+          "endLine": 202,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OnboardingForm",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "OnboardingForm",
+          "callee": "useRouter",
+          "lineNumber": 18
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useDemo",
+          "lineNumber": 19
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "handleSave",
+          "callee": "e.preventDefault",
+          "lineNumber": 32
+        },
+        {
+          "caller": "handleSave",
+          "callee": "e.stopPropagation",
+          "lineNumber": 33
+        },
+        {
+          "caller": "handleSave",
+          "callee": "setIsSubmitting",
+          "lineNumber": 35
+        },
+        {
+          "caller": "handleSave",
+          "callee": "[target1, target2, target3]\r\n      .map((t) => String(t ?? '').trim())\r\n      .filter(Boolean)\r\n      .slice",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleSave",
+          "callee": "[target1, target2, target3]\r\n      .map((t) => String(t ?? '').trim())\r\n      .filter",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleSave",
+          "callee": "[target1, target2, target3]\r\n      .map",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleSave",
+          "callee": "String(t ?? '').trim",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleSave",
+          "callee": "String",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleSave",
+          "callee": "updateUser",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleSave",
+          "callee": "showToast",
+          "lineNumber": 53
+        },
+        {
+          "caller": "handleSave",
+          "callee": "router.push",
+          "lineNumber": 56
+        },
+        {
+          "caller": "handleSkip",
+          "callee": "router.push",
+          "lineNumber": 60
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "setStream",
+          "lineNumber": 104
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "setReadiness",
+          "lineNumber": 119
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "setTarget1",
+          "lineNumber": 150
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "setTarget2",
+          "lineNumber": 161
+        },
+        {
+          "caller": "OnboardingForm",
+          "callee": "setTarget3",
+          "lineNumber": 172
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/student/components/StudentDashboard.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 268,
+      "nonEmptyLines": 253,
+      "functions": [
+        {
+          "name": "StudentDashboard",
+          "startLine": 17,
+          "endLine": 268,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "StudentDashboard",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StudentDashboard",
+          "callee": "useDemo",
+          "lineNumber": 18
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "Boolean",
+          "lineNumber": 24
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "tryouts.filter",
+          "lineNumber": 27
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "useState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "useEffect",
+          "lineNumber": 35
+        },
+        {
+          "caller": "loadData",
+          "callee": "setIsLoading",
+          "lineNumber": 38
+        },
+        {
+          "caller": "loadData",
+          "callee": "setFetchError",
+          "lineNumber": 39
+        },
+        {
+          "caller": "loadData",
+          "callee": "Promise.all",
+          "lineNumber": 41
+        },
+        {
+          "caller": "loadData",
+          "callee": "fetch",
+          "lineNumber": 42
+        },
+        {
+          "caller": "loadData",
+          "callee": "fetch",
+          "lineNumber": 43
+        },
+        {
+          "caller": "loadData",
+          "callee": "resTryout.json",
+          "lineNumber": 50
+        },
+        {
+          "caller": "loadData",
+          "callee": "resLeaderboard.json",
+          "lineNumber": 51
+        },
+        {
+          "caller": "loadData",
+          "callee": "Array.isArray",
+          "lineNumber": 54
+        },
+        {
+          "caller": "loadData",
+          "callee": "setDynamicTryouts",
+          "lineNumber": 55
+        },
+        {
+          "caller": "loadData",
+          "callee": "Array.isArray",
+          "lineNumber": 57
+        },
+        {
+          "caller": "loadData",
+          "callee": "setDynamicLeaderboard",
+          "lineNumber": 58
+        },
+        {
+          "caller": "loadData",
+          "callee": "setFetchError",
+          "lineNumber": 63
+        },
+        {
+          "caller": "loadData",
+          "callee": "setIsLoading",
+          "lineNumber": 67
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "loadData",
+          "lineNumber": 72
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "displayTryouts.slice(0, 4).map",
+          "lineNumber": 206
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "displayTryouts.slice",
+          "lineNumber": 206
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "currentLeaderboard.slice(0, 5).map",
+          "lineNumber": 249
+        },
+        {
+          "caller": "StudentDashboard",
+          "callee": "currentLeaderboard.slice",
+          "lineNumber": 249
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/student/components/StudentProfile.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 331,
+      "nonEmptyLines": 301,
+      "functions": [
+        {
+          "name": "StudentProfile",
+          "startLine": 24,
+          "endLine": 331,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "StudentProfile",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "StudentProfile",
+          "callee": "useDemo",
+          "lineNumber": 25
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 29
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 30
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 31
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 32
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 33
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 34
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 35
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 37
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 38
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "setLevel",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "setError",
+          "lineNumber": 50
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "setSuccess",
+          "lineNumber": 51
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "allowed.some",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "String",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "String",
+          "lineNumber": 54
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "setGrade",
+          "lineNumber": 56
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 66
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.stopPropagation",
+          "lineNumber": 67
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 69
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSuccess",
+          "lineNumber": 70
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 71
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 74
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 75
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String(whatsapp ?? '').trim().replace",
+          "lineNumber": 81
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String(whatsapp ?? '').trim",
+          "lineNumber": 81
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String",
+          "lineNumber": 81
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 84
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "waPattern.test",
+          "lineNumber": 87
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 88
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 89
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "[target1, target2, target3]\r\n      .map((t) => String(t ?? '').trim())\r\n      .filter(Boolean)\r\n      .slice",
+          "lineNumber": 93
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "[target1, target2, target3]\r\n      .map((t) => String(t ?? '').trim())\r\n      .filter",
+          "lineNumber": 93
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "[target1, target2, target3]\r\n      .map",
+          "lineNumber": 93
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String(t ?? '').trim",
+          "lineNumber": 94
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "String",
+          "lineNumber": 94
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "updateProfile",
+          "lineNumber": 99
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 112
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 113
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "updateUser",
+          "lineNumber": 119
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "showToast",
+          "lineNumber": 123
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setSuccess",
+          "lineNumber": 126
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 127
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setName",
+          "lineNumber": 183
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setError",
+          "lineNumber": 184
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setSuccess",
+          "lineNumber": 185
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setWhatsapp",
+          "lineNumber": 199
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setError",
+          "lineNumber": 200
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setSuccess",
+          "lineNumber": 201
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setGrade",
+          "lineNumber": 226
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setError",
+          "lineNumber": 227
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setSuccess",
+          "lineNumber": 228
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "(gradeRanges[level] || []).map",
+          "lineNumber": 231
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setReadiness",
+          "lineNumber": 245
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setTarget1",
+          "lineNumber": 272
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setTarget2",
+          "lineNumber": 282
+        },
+        {
+          "caller": "StudentProfile",
+          "callee": "setTarget3",
+          "lineNumber": 292
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/tryout-management/actions.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 295,
+      "nonEmptyLines": 256,
+      "functions": [
+        {
+          "name": "saveQuestion",
+          "startLine": 17,
+          "endLine": 94,
+          "params": [
+            "question"
+          ]
+        },
+        {
+          "name": "saveTryoutPackage",
+          "startLine": 104,
+          "endLine": 180,
+          "params": [
+            "tryout"
+          ]
+        },
+        {
+          "name": "buildReport",
+          "startLine": 195,
+          "endLine": 295,
+          "params": [
+            "attempts"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "saveQuestion",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "saveTryoutPackage",
+          "line": 104,
+          "isDefault": false
+        },
+        {
+          "name": "buildReport",
+          "line": 195,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "saveQuestion",
+          "callee": "question.prompt.trim",
+          "lineNumber": 21
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "Array.isArray",
+          "lineNumber": 30
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "question.options.some",
+          "lineNumber": 32
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "option.trim",
+          "lineNumber": 33
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "Number.isInteger",
+          "lineNumber": 43
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "Number",
+          "lineNumber": 53
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "Number.isFinite",
+          "lineNumber": 55
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "question.options.map",
+          "lineNumber": 62
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "option.trim",
+          "lineNumber": 62
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "options.map",
+          "lineNumber": 64
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "option.toLowerCase",
+          "lineNumber": 64
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "question.prompt.trim",
+          "lineNumber": 83
+        },
+        {
+          "caller": "saveQuestion",
+          "callee": "question.explanation?.trim",
+          "lineNumber": 86
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "tryout.title.trim",
+          "lineNumber": 108
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Number",
+          "lineNumber": 116
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Number.isFinite",
+          "lineNumber": 118
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Array.isArray",
+          "lineNumber": 128
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "tryout.questionIds.some",
+          "lineNumber": 129
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "id.trim",
+          "lineNumber": 130
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Date.parse",
+          "lineNumber": 151
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Date.parse",
+          "lineNumber": 152
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Number.isFinite",
+          "lineNumber": 155
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "Number.isFinite",
+          "lineNumber": 156
+        },
+        {
+          "caller": "saveTryoutPackage",
+          "callee": "tryout.title.trim",
+          "lineNumber": 168
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Array.isArray",
+          "lineNumber": 196
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Date.parse",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Date.parse",
+          "lineNumber": 208
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number.isFinite",
+          "lineNumber": 212
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number.isFinite",
+          "lineNumber": 213
+        },
+        {
+          "caller": "buildReport",
+          "callee": "attempts.filter",
+          "lineNumber": 228
+        },
+        {
+          "caller": "buildReport",
+          "callee": "['completed', 'submitted', 'finished', 'selesai'].includes",
+          "lineNumber": 234
+        },
+        {
+          "caller": "buildReport",
+          "callee": "String(attempt.status).toLowerCase",
+          "lineNumber": 235
+        },
+        {
+          "caller": "buildReport",
+          "callee": "String",
+          "lineNumber": 235
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number",
+          "lineNumber": 246
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number",
+          "lineNumber": 246
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Date.parse",
+          "lineNumber": 263
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number.isFinite",
+          "lineNumber": 265
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number.isFinite",
+          "lineNumber": 271
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number",
+          "lineNumber": 271
+        },
+        {
+          "caller": "buildReport",
+          "callee": "rows.map",
+          "lineNumber": 274
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number",
+          "lineNumber": 274
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Number",
+          "lineNumber": 278
+        },
+        {
+          "caller": "buildReport",
+          "callee": "(scores.reduce((total, score) => total + score, 0) / attemptCount)\r\n          .toFixed",
+          "lineNumber": 279
+        },
+        {
+          "caller": "buildReport",
+          "callee": "scores.reduce",
+          "lineNumber": 279
+        },
+        {
+          "caller": "buildReport",
+          "callee": "Math.max",
+          "lineNumber": 283
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/utils.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 19,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "formatRupiah",
+          "startLine": 12,
+          "endLine": 19,
+          "params": [
+            "amount"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "formatRupiah",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatRupiah",
+          "callee": "Number.isNaN",
+          "lineNumber": 13
+        },
+        {
+          "caller": "formatRupiah",
+          "callee": "new Intl.NumberFormat('id-ID', {\r\n    style: 'currency',\r\n    currency: 'IDR',\r\n    maximumFractionDigits: 0,\r\n  }).format",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "tests/frontend-skeleton.test.mjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 224,
+      "nonEmptyLines": 202,
+      "functions": [
+        {
+          "name": "loadModule",
+          "startLine": 16,
+          "endLine": 21,
+          "params": [
+            "relativePath"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "loadModule",
+          "callee": "readFile",
+          "lineNumber": 18
+        },
+        {
+          "caller": "loadModule",
+          "callee": "import",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadModule",
+          "callee": "Buffer.from(source).toString",
+          "lineNumber": 20
+        },
+        {
+          "caller": "loadModule",
+          "callee": "Buffer.from",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

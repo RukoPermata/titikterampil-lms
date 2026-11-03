@@ -1,0 +1,125 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/DEVELOPMENT.md",
+      "type": "document",
+      "name": "DEVELOPMENT.md",
+      "filePath": "docs/DEVELOPMENT.md",
+      "summary": "Panduan integrasi frontend, kontrak ID/data awal, Fetch API, styling dan pemeriksaan penerimaan. Masih merujuk 24 halaman, modul kelas/tugas dan dokumen pendukung yang tidak tersedia sehingga tidak seluruhnya sesuai PRD serta pembagian terbaru.",
+      "tags": [
+        "dokumentasi",
+        "integrasi",
+        "kontrak-data",
+        "acuan-lama"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/PEMBAGIAN_FILE.md",
+      "type": "document",
+      "name": "PEMBAGIAN_FILE.md",
+      "filePath": "docs/PEMBAGIAN_FILE.md",
+      "summary": "Membagi kepemilikan enam anggota untuk 27 layar, struktur Next.js src/app, target frontend UTS dan backend UAS serta standar kode. Rute bank soal pada diagram dan matriks berbeda; kewenangan pencabutan member pengajar lebih tegas daripada PRD.",
+      "tags": [
+        "dokumentasi",
+        "pembagian-tugas",
+        "uts",
+        "uas"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/PRD-Titik-Terampil.md",
+      "type": "document",
+      "name": "PRD-Titik-Terampil.md",
+      "filePath": "docs/PRD-Titik-Terampil.md",
+      "summary": "Menetapkan baseline produk tryout bagi tiga peran, akses per paket/member/voucher, lima tipe soal, timer, pemulihan, penilaian esai dan leaderboard. Memisahkan kebutuhan disepakati, turunan dan usulan; beberapa keputusan O-01 hingga O-10 dirujuk tanpa daftar rinci di dokumen ini.",
+      "tags": [
+        "dokumentasi",
+        "kebutuhan-produk",
+        "aturan-bisnis",
+        "tryout"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "file:src/data/mock.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "file:src/app/api/tryouts/route.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "file:src/app/api/leaderboard/route.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/DEVELOPMENT.md",
+      "target": "file:src/app/globals.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PEMBAGIAN_FILE.md",
+      "target": "file:src/data/mock.js",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PEMBAGIAN_FILE.md",
+      "target": "file:src/components/DemoProvider.jsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PEMBAGIAN_FILE.md",
+      "target": "file:src/components/DashboardShell.jsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PEMBAGIAN_FILE.md",
+      "target": "file:src/app/admin/dashboard/page.jsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PEMBAGIAN_FILE.md",
+      "target": "file:src/app/admin/users/page.jsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PRD-Titik-Terampil.md",
+      "target": "document:docs/PEMBAGIAN_FILE.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/PRD-Titik-Terampil.md",
+      "target": "document:docs/DEVELOPMENT.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

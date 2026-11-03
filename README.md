@@ -97,7 +97,6 @@ titikterampil-lms/
 | **Farrel Irham Adzkaar Susanto** | 103022400105 | Layar 17–18, 24–25 (Bank Soal, Form Editor Soal, Manajemen Paket Try Out, Impor CSV/Excel) |
 | **Rayazka Aris** | 103022400096 | Layar 22–23 & Data Bersama (Dashboard Admin, Manajemen Pengguna & Member, Kontrak Data `mock.js`) |
 
-Rincian spesifik checklist to-do dan kontrak antar-anggota dapat dilihat pada dokumen: **[docs/PEMBAGIAN_FILE.md](docs/PEMBAGIAN_FILE.md)**.
 
 ---
 

@@ -48,5 +48,3 @@ next-env.d.ts
 # Private brief and meeting notes
 private/
 
-# Local Understand Anything analysis
-/.ua/

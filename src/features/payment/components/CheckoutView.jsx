@@ -4,9 +4,10 @@
  * @author Fityah Bayoediansyah Harahap (103022400085)
  * Tanggung jawab: ringkasan pesanan, rincian harga, penukaran voucher, dan simulasi pembayaran demo.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useDemo, useToast } from '@/src/components/DemoProvider';
+import { useDemo } from '@/src/components/DemoProvider';
+import { useToast } from '@/src/components/Toast';
 import { formatRupiah } from '@/src/lib/utils';
 import { paymentApi } from '../api.js';
 import {
@@ -77,6 +78,11 @@ export function CheckoutView({ tryoutId }) {
     };
   }, [tryoutId]);
 
+  const simulateStatusRef = useRef(handleSimulateStatus);
+  useEffect(() => {
+    simulateStatusRef.current = handleSimulateStatus;
+  });
+
   // Timer hitung mundur saat status 'Menunggu'
   useEffect(() => {
     if (orderStatus !== 'Menunggu') return;
@@ -84,7 +90,7 @@ export function CheckoutView({ tryoutId }) {
       setCountdown((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
-          handleSimulateStatus('Kedaluwarsa');
+          simulateStatusRef.current('Kedaluwarsa');
           return 0;
         }
         return prev - 1;

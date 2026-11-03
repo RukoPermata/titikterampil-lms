@@ -1,0 +1,20 @@
+{
+  "batches": [
+    7,
+    8,
+    11,
+    12
+  ],
+  "warnings": [
+    "Batch 7/8/11 resmi mengekstrak semua 18 file tanpa unreadable; batch12 CSS dilewati parser tetapi file tersedia dan dianalisis langsung.",
+    "Import map batch7/8 kosong walau source memakai alias @/src; tidak menambahkan impor hasil tebakan.",
+    "TryoutDetail mengacu ../cbt.module.css yang tidak tersedia dan membuka rute /student/exams, berbeda dari PRD /student/exam.",
+    "Pengujian skeleton memuat src/features/cbt/actions.js, academic/actions.js, evaluation/actions.js yang tidak tersedia serta ekspektasi not_implemented lama; tidak dijalankan.",
+    "Nilai esai UI menggunakan 0-100 sementara defaultSubmissions.maxScore=20; saveEssayGrade tidak memvalidasi bobot.",
+    "UI grading membaca answerText/assignmentTitle/tryoutTitle, tetapi defaultSubmissions memakai essayAnswer/packageName.",
+    "Onboarding dan profil menawarkan target studi bagi Umum, sedangkan PRD membatasi SMA/SMK/gap year.",
+    "CSS globals.css 1378 baris melebihi standar500; --brand,--primary,--accent-soft tidak didefinisikan, --primary dan --accent-soft tetap dipakai.",
+    "DEVELOPMENT masih merujuk 24 halaman dan LMS; PEMBAGIAN_FILE 27 layar; PRD menunda LMS.",
+    "Dokumen pembagian rute bank soal tidak konsisten dan pencabutan member pengajar belum pasti menurut PRD."
+  ]
+}

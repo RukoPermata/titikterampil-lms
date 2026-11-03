@@ -1,0 +1,310 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/db/schema/users.js",
+      "type": "file",
+      "name": "users.js",
+      "filePath": "src/app/db/schema/users.js",
+      "summary": "Mendefinisikan tabel PostgreSQL users menggunakan Drizzle dengan id serial, whatsapp_id wajib, dan fullname wajib. Skema awal ini belum memuat email, kata sandi, peran, ataupun status member pada kebutuhan produk.",
+      "tags": [
+        "database",
+        "skema",
+        "pengguna"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/index.js",
+      "type": "file",
+      "name": "index.js",
+      "filePath": "src/app/index.js",
+      "summary": "Memuat konfigurasi lingkungan dan membuat klien Drizzle node-postgres dari DATABASE_URL. Variabel db belum diekspor atau dipakai handler lain dalam berkas ini.",
+      "tags": [
+        "database",
+        "konfigurasi",
+        "kerangka"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/layout.jsx",
+      "type": "file",
+      "name": "layout.jsx",
+      "filePath": "src/app/layout.jsx",
+      "summary": "Root layout Next.js memasang font Geist, CSS global, serta elemen html/body. Metadata masih bawaan Create Next App, bahasa dokumen en, dan DemoProvider belum dipasang pada layout ini.",
+      "tags": [
+        "layout",
+        "entry-point",
+        "fondasi-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/layout.jsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "filePath": "src/app/layout.jsx",
+      "lineRange": [
+        19,
+        28
+      ],
+      "summary": "Root layout Next.js memasang font Geist, CSS global, serta elemen html/body. Metadata masih bawaan Create Next App, bahasa dokumen en, dan DemoProvider belum dipasang pada layout ini.",
+      "tags": [
+        "layout",
+        "entry-point",
+        "fondasi-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/login/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/login/page.jsx",
+      "summary": "Halaman masuk yang meneruskan tampilan ke LoginForm. Rute ini menjadi pintu masuk form autentikasi demo dan bukan implementasi verifikasi kredensial server.",
+      "tags": [
+        "autentikasi",
+        "routing",
+        "komponen"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/login/page.jsx:LoginPage",
+      "type": "function",
+      "name": "LoginPage",
+      "filePath": "src/app/login/page.jsx",
+      "lineRange": [
+        14,
+        16
+      ],
+      "summary": "Halaman masuk yang meneruskan tampilan ke LoginForm. Rute ini menjadi pintu masuk form autentikasi demo dan bukan implementasi verifikasi kredensial server.",
+      "tags": [
+        "autentikasi",
+        "routing",
+        "komponen"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/not-found.jsx",
+      "type": "file",
+      "name": "not-found.jsx",
+      "filePath": "src/app/not-found.jsx",
+      "summary": "Menampilkan halaman 404 dengan pesan rute tidak tersedia dan tautan kembali ke beranda. Tata letak memakai campuran class bersama dan inline style agar pesan tetap terpusat.",
+      "tags": [
+        "routing",
+        "pemulihan",
+        "komponen"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/not-found.jsx:NotFound",
+      "type": "function",
+      "name": "NotFound",
+      "filePath": "src/app/not-found.jsx",
+      "lineRange": [
+        13,
+        73
+      ],
+      "summary": "Menampilkan halaman 404 dengan pesan rute tidak tersedia dan tautan kembali ke beranda. Tata letak memakai campuran class bersama dan inline style agar pesan tetap terpusat.",
+      "tags": [
+        "routing",
+        "pemulihan",
+        "komponen"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/page.jsx",
+      "summary": "Halaman utama masih mengandung penanda konflik merge antara impor Image dan Landing, sehingga belum merupakan kode yang dapat dikompilasi bersih. Isi Home masih template Next.js; Landing diimpor pada salah satu sisi konflik tetapi tidak dirender.",
+      "tags": [
+        "entry-point",
+        "konflik-merge",
+        "kerangka"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/page.jsx:Home",
+      "type": "function",
+      "name": "Home",
+      "filePath": "src/app/page.jsx",
+      "lineRange": [
+        13,
+        79
+      ],
+      "summary": "Halaman utama masih mengandung penanda konflik merge antara impor Image dan Landing, sehingga belum merupakan kode yang dapat dikompilasi bersih. Isi Home masih template Next.js; Landing diimpor pada salah satu sisi konflik tetapi tidak dirender.",
+      "tags": [
+        "entry-point",
+        "konflik-merge",
+        "kerangka"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/register/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/register/page.jsx",
+      "summary": "Halaman pendaftaran siswa yang merender RegisterForm. Input, validasi, dan interaksi pendaftaran dipisahkan ke komponen fitur autentikasi.",
+      "tags": [
+        "autentikasi",
+        "routing",
+        "komponen"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/register/page.jsx:RegisterPage",
+      "type": "function",
+      "name": "RegisterPage",
+      "filePath": "src/app/register/page.jsx",
+      "lineRange": [
+        13,
+        15
+      ],
+      "summary": "Halaman pendaftaran siswa yang merender RegisterForm. Input, validasi, dan interaksi pendaftaran dipisahkan ke komponen fitur autentikasi.",
+      "tags": [
+        "autentikasi",
+        "routing",
+        "komponen"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/student/assignments/[id]/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/student/assignments/[id]/page.jsx",
+      "summary": "Kerangka detail tugas siswa yang membaca params secara asinkron dan merender ModulePage P12 dengan recordId. Pengumpulan jawaban, tenggat, dan nilai masih TODO; fitur tugas berada di luar baseline tryout terbaru.",
+      "tags": [
+        "peserta",
+        "tugas",
+        "kerangka"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/student/assignments/[id]/page.jsx:AssignmentPage",
+      "type": "function",
+      "name": "AssignmentPage",
+      "filePath": "src/app/student/assignments/[id]/page.jsx",
+      "lineRange": [
+        17,
+        31
+      ],
+      "summary": "Kerangka detail tugas siswa yang membaca params secara asinkron dan merender ModulePage P12 dengan recordId. Pengumpulan jawaban, tenggat, dan nilai masih TODO; fitur tugas berada di luar baseline tryout terbaru.",
+      "tags": [
+        "peserta",
+        "tugas",
+        "kerangka"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "function:src/app/layout.jsx:RootLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "function:src/app/layout.jsx:RootLayout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "file:src/app/globals.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/login/page.jsx",
+      "target": "function:src/app/login/page.jsx:LoginPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/login/page.jsx",
+      "target": "function:src/app/login/page.jsx:LoginPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/not-found.jsx",
+      "target": "function:src/app/not-found.jsx:NotFound",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/not-found.jsx",
+      "target": "function:src/app/not-found.jsx:NotFound",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/page.jsx",
+      "target": "function:src/app/page.jsx:Home",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/page.jsx",
+      "target": "function:src/app/page.jsx:Home",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/register/page.jsx",
+      "target": "function:src/app/register/page.jsx:RegisterPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/register/page.jsx",
+      "target": "function:src/app/register/page.jsx:RegisterPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/assignments/[id]/page.jsx",
+      "target": "function:src/app/student/assignments/[id]/page.jsx:AssignmentPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/student/assignments/[id]/page.jsx",
+      "target": "function:src/app/student/assignments/[id]/page.jsx:AssignmentPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/index.js",
+      "target": "file:src/app/db/schema/users.js",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

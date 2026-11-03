@@ -1,0 +1,223 @@
+{
+  "batchIndex": 4,
+  "nodes": [
+    {
+      "id": "file:src/app/student/classes/[id]/page.jsx",
+      "type": "file",
+      "name": "ClassDetailPage",
+      "filePath": "src/app/student/classes/[id]/page.jsx",
+      "summary": "Dynamic student class material page (P11). Server component stub that reads the [id] route param and renders ModulePage. Planned: display text, document, and external video materials for a class, linked by classId. Author: Fityah Bayoediansyah.",
+      "tags": ["student", "classes", "materials", "dynamic-route", "stub", "P11"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/classes/page.jsx",
+      "type": "file",
+      "name": "ClassCatalogPage",
+      "filePath": "src/app/student/classes/page.jsx",
+      "summary": "Student class catalog page (P10). Stub that renders ModulePage. Planned: displays classes the student is enrolled in, filtered by education level/grade, with search and class card links to detail view. Author: Fityah Bayoediansyah.",
+      "tags": ["student", "classes", "catalog", "stub", "P10"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/dashboard/page.jsx",
+      "type": "file",
+      "name": "StudentDashboardPage",
+      "filePath": "src/app/student/dashboard/page.jsx",
+      "summary": "Student dashboard page (P04). Thin wrapper that renders the StudentDashboard feature component. Shows summary of study activities, scheduled CBT tryouts, and active classes. Author: Kaisar Rayfa.",
+      "tags": ["student", "dashboard", "P04"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/exams/[id]/page.jsx",
+      "type": "file",
+      "name": "ExamPage",
+      "filePath": "src/app/student/exams/[id]/page.jsx",
+      "summary": "Dynamic student exam room page (P07). Server component stub reading [id] route param. Planned: CBT interface with deadline-based timer, question navigation, answer marking, autosave, and idempotent submitAttempt. Author: Fauzan Zulfa.",
+      "tags": ["student", "exam", "cbt", "dynamic-route", "stub", "P07"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/history/page.jsx",
+      "type": "file",
+      "name": "HistoryPage",
+      "filePath": "src/app/student/history/page.jsx",
+      "summary": "Student tryout history page (P09). Stub rendering ModulePage. Planned: displays completed exam attempts from getStudentHistory, sorted by recency with package filter. Author: Fauzan Zulfa.",
+      "tags": ["student", "history", "tryout", "stub", "P09"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/layout.jsx",
+      "type": "file",
+      "name": "StudentLayout",
+      "filePath": "src/app/student/layout.jsx",
+      "summary": "Next.js layout component for all student routes. Sets requiredRole to 'student' and delegates session reading, access guarding, and navigation to the shared DashboardShell component. Author: Kaisar Rayfa.",
+      "tags": ["student", "layout", "auth-guard", "navigation"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "function:src/app/student/layout.jsx:StudentLayout",
+      "type": "function",
+      "name": "StudentLayout",
+      "filePath": "src/app/student/layout.jsx",
+      "summary": "Default export Next.js layout. Wraps child pages with DashboardShell using role='student'.",
+      "tags": ["student", "layout", "react-component"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/onboarding/page.jsx",
+      "type": "file",
+      "name": "OnboardingPage",
+      "filePath": "src/app/student/onboarding/page.jsx",
+      "summary": "Student onboarding page (P05). Renders OnboardingForm component. Entry point for new student personalization: selecting learning interest group and study target. Exports metadata with title 'Personalisasi Awal'. Author: Kaisar Rayfa.",
+      "tags": ["student", "onboarding", "personalization", "P05"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/profile/page.jsx",
+      "type": "file",
+      "name": "ProfilePage",
+      "filePath": "src/app/student/profile/page.jsx",
+      "summary": "Student profile page (P13). Thin wrapper rendering StudentProfile feature component. Handles profile editing form including education level and grade. Author: Kaisar Rayfa.",
+      "tags": ["student", "profile", "P13"],
+      "complexity": "simple",
+      "language": "javascript"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/student/classes/[id]/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/classes/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/classes/page.jsx",
+      "target": "file:src/app/student/classes/[id]/page.jsx",
+      "type": "routes",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/dashboard/page.jsx",
+      "target": "file:src/features/student/components/StudentDashboard",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/exams/[id]/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/history/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/components/DashboardShell",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "function:src/app/student/layout.jsx:StudentLayout",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/dashboard/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/classes/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/classes/[id]/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/exams/[id]/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/history/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/profile/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/student/assignments/[id]/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/student/onboarding/page.jsx",
+      "target": "file:src/features/student/components/OnboardingForm",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/profile/page.jsx",
+      "target": "file:src/features/student/components/StudentProfile",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/student/exams/[id]/page.jsx",
+      "target": "file:src/app/api/questions/route.js",
+      "type": "related",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/student/history/page.jsx",
+      "target": "file:src/app/api/grading/route.js",
+      "type": "related",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/student/dashboard/page.jsx",
+      "target": "file:src/app/api/tryouts/route.js",
+      "type": "related",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/student/layout.jsx",
+      "target": "file:src/app/admin/layout.jsx",
+      "type": "similar_to",
+      "weight": 0.7
+    }
+  ]
+}

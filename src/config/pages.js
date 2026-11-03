@@ -51,8 +51,8 @@ export const pages = [
     "title": "Katalog tryout",
     "owner": "Fauzan Zulfa Muhammad (103022400032)",
     "component": "TryoutCatalogPage",
-    "description": "Temukan latihan sesuai jenjang dan kelas.",
-    "todo": "Tambahkan filter jenjang, tingkat kelas, mata pelajaran dan pencarian.",
+    "description": "Katalog paket dengan filter jenjang, kelas, mapel, pencarian, dan status akses.",
+    "todo": "Sinkronkan status publikasi paket dengan backend saat tersedia.",
     "role": "student"
   },
   {
@@ -61,8 +61,8 @@ export const pages = [
     "title": "Detail tryout",
     "owner": "Fauzan Zulfa Muhammad (103022400032)",
     "component": "TryoutDetailPage",
-    "description": "Petunjuk, durasi dan aturan pengerjaan tryout.",
-    "todo": "Validasi akses paket dan tampilkan konfirmasi sebelum mulai ujian.",
+    "description": "Detail paket, subtes, harga, penukaran voucher, dan gerbang akses.",
+    "todo": "Hubungkan pembayaran ke modul checkout ketika halaman P09 tersedia.",
     "role": "student"
   },
   {
@@ -71,8 +71,18 @@ export const pages = [
     "title": "Ruang ujian",
     "owner": "Fauzan Zulfa Muhammad (103022400032)",
     "component": "ExamPage",
-    "description": "Kerangka CBT dengan navigasi soal dan pilihan jawaban.",
-    "todo": "Implementasikan timer berbasis deadline, autosave, penandaan dan submit idempoten.",
+    "description": "Ruang ujian lima tipe soal dengan timer, autosave, navigasi, dan submit idempoten.",
+    "todo": "Pindahkan penyimpanan attempt dan penilaian ke server saat backend siap.",
+    "role": "student"
+  },
+  {
+    "id": "P26",
+    "route": "/student/exams/[id]/instructions",
+    "title": "Petunjuk ujian",
+    "owner": "Fauzan Zulfa Muhammad (103022400032)",
+    "component": "ExamInstructionsPage",
+    "description": "Konfirmasi aturan dan tombol mulai sebelum attempt dibuat.",
+    "todo": "Sinkronkan pemeriksaan akses paket dengan backend.",
     "role": "student"
   },
   {
@@ -81,8 +91,8 @@ export const pages = [
     "title": "Hasil dan pembahasan",
     "owner": "Fauzan Zulfa Muhammad (103022400032)",
     "component": "ResultPage",
-    "description": "Nilai dan evaluasi jawaban siswa.",
-    "todo": "Tampilkan hasil percobaan yang sesuai ID serta pembahasan setiap soal.",
+    "description": "Skor objektif, status pending esai, dan pembahasan setiap soal.",
+    "todo": "Tampilkan nilai esai dari pengajar setelah penilaian backend tersedia.",
     "role": "student"
   },
   {
@@ -91,18 +101,18 @@ export const pages = [
     "title": "Riwayat tryout",
     "owner": "Fauzan Zulfa Muhammad (103022400032)",
     "component": "HistoryPage",
-    "description": "Daftar percobaan ujian yang telah diselesaikan.",
-    "todo": "Hubungkan hasil submit CBT dan tambahkan filter riwayat.",
+    "description": "Riwayat attempt aktif dan selesai dengan filter paket serta status.",
+    "todo": "Ganti sumber localStorage dengan API riwayat peserta.",
     "role": "student"
   },
   {
-    "id": "P10",
-    "route": "/student/classes",
-    "title": "Kelas belajar",
-    "owner": "Fityah Bayoediansyah Harahap (103022400085)",
-    "component": "ClassCatalogPage",
-    "description": "Ruang belajar berdasarkan jenjang dan mata pelajaran.",
-    "todo": "Filter kelas sesuai siswa aktif dan tampilkan status keanggotaan.",
+    "id": "P25",
+    "route": "/student/leaderboard",
+    "title": "Leaderboard",
+    "owner": "Fauzan Zulfa Muhammad (103022400032)",
+    "component": "LeaderboardPage",
+    "description": "Papan peringkat nilai terbaik peserta per jenjang.",
+    "todo": "Hubungkan agregasi nilai final per paket ketika backend tersedia.",
     "role": "student"
   },
   {
@@ -147,32 +157,32 @@ export const pages = [
   },
   {
     "id": "P15",
-    "route": "/teacher/materials",
-    "title": "Kelola materi",
-    "owner": "Fityah Bayoediansyah Harahap (103022400085)",
-    "component": "MaterialsPage",
-    "description": "Pengelolaan konten belajar oleh pengajar.",
-    "todo": "Buat form tambah, edit dan hapus materi sesuai kelas pengajar.",
+    "route": "/admin/questions",
+    "title": "Bank Soal",
+    "owner": "Farrel Irham Adzkaar Susanto (103022400105)",
+    "component": "QuestionsPage",
+    "description": "Akses koleksi soal dan manajemen paket latihan tryout untuk pengajar.",
+    "todo": "Sinkronkan akses pengajar ke bank soal admin.",
     "role": "teacher"
   },
   {
     "id": "P16",
-    "route": "/teacher/assignments",
-    "title": "Tugas dan penilaian",
+    "route": "/teacher/grading",
+    "title": "Daftar Penilaian Esai",
     "owner": "Hilmy Rafi (103022400061)",
-    "component": "TeacherAssignmentsPage",
-    "description": "Pembuatan tugas dan penilaian pengumpulan siswa.",
-    "todo": "Buat CRUD tugas dan form penilaian dengan batas nilai yang valid.",
+    "component": "TeacherGradingPage",
+    "description": "Tabel pengumpulan esai peserta dan antarmuka koreksi nilai.",
+    "todo": "Hubungkan form koreksi dengan database nilai.",
     "role": "teacher"
   },
   {
     "id": "P17",
-    "route": "/teacher/results",
-    "title": "Monitoring siswa",
+    "route": "/teacher/members",
+    "title": "Pemberian Status Member",
     "owner": "Hilmy Rafi (103022400061)",
-    "component": "TeacherResultsPage",
-    "description": "Rekap hasil belajar siswa di kelas pengajar.",
-    "todo": "Tampilkan hasil berdasarkan kelas pengajar dan filter peserta.",
+    "component": "TeacherMembersPage",
+    "description": "Pencarian siswa dan aktivasi atau pencabutan status Member khusus bimbel.",
+    "todo": "Mutasi database untuk update status Member.",
     "role": "teacher"
   },
   {
@@ -279,7 +289,7 @@ export const pages = [
 
 /**
  * Mencari metadata berdasarkan ID halaman internal.
- * @param {string} id - ID P01 sampai P24.
+ * @param {string} id - ID P01 sampai P27.
  * @returns {Object|undefined} Metadata halaman atau undefined bila ID tidak dikenal.
  */
 export function findPage(id) {

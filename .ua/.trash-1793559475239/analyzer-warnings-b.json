@@ -1,0 +1,9 @@
+[
+  "Root layout belum memasang DemoProvider meskipun banyak komponen memakai useDemo.",
+  "src/config/pages yang dirujuk DashboardShell/ModulePage tidak ditemukan.",
+  "src/features/cbt/cbt.module.css yang diimpor TryoutCatalog tidak ditemukan.",
+  "2FA menerima sembarang enam digit dan signIn(role) mengganti identitas akun dengan profil demo peran.",
+  "README.md masih mengandung penanda konflik merge; dokumen menyebut npm test yang tidak ada pada scripts manifest.",
+  "Parser tidak mendukung .dockerignore; file tetap dibaca dan dirangkum.",
+  "Import map resmi hanya menangkap impor relatif tertentu; impor alias tetap dijelaskan secara naratif tanpa menambah imports hasil tebakan."
+]

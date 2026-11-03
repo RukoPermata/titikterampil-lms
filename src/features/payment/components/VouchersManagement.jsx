@@ -5,7 +5,7 @@
  * Tanggung jawab: rekapitulasi kode voucher, pemantauan kuota, dan pembuatan voucher promo.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useToast } from '@/src/components/DemoProvider';
+import { useToast } from '@/src/components/Toast';
 import { paymentApi, vouchersQuery } from '../api.js';
 import { VoucherForm } from './VoucherForm';
 import { VouchersTable } from './VouchersTable';
@@ -78,6 +78,7 @@ export function VouchersManagement() {
   }, [searchQuery, filters.status]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Sinkronisasi data voucher dari API saat filter berubah.
     loadData();
     return () => abortControllerRef.current?.abort();
   }, [loadData]);

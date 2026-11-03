@@ -1,0 +1,67 @@
+{
+  "batchFiles": [
+    {
+      "path": "src/components/Landing.jsx",
+      "language": "javascript",
+      "sizeLines": 199,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ModulePage.jsx",
+      "language": "javascript",
+      "sizeLines": 134,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/data/mock.js",
+      "language": "javascript",
+      "sizeLines": 378,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/features/auth/actions.js",
+      "language": "javascript",
+      "sizeLines": 373,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/features/auth/components/LoginForm.jsx",
+      "language": "javascript",
+      "sizeLines": 217,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/features/auth/components/RegisterForm.jsx",
+      "language": "javascript",
+      "sizeLines": 456,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/features/auth/components/TwoFactorForm.jsx",
+      "language": "javascript",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/features/cbt/components/TryoutCatalog.jsx",
+      "language": "javascript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    }
+  ],
+  "projectRoot": "D:\\Project\\TitikTerampil\\dev\\titikterampil-lms",
+  "batchImportData": {
+    "src/components/Landing.jsx": [],
+    "src/components/ModulePage.jsx": [],
+    "src/data/mock.js": [],
+    "src/features/auth/actions.js": [],
+    "src/features/auth/components/LoginForm.jsx": [
+      "src/features/auth/actions.js"
+    ],
+    "src/features/auth/components/RegisterForm.jsx": [
+      "src/features/auth/actions.js"
+    ],
+    "src/features/auth/components/TwoFactorForm.jsx": [],
+    "src/features/cbt/components/TryoutCatalog.jsx": []
+  }
+}

@@ -74,7 +74,7 @@ Pengajar menyusun atau mengimpor soal → admin merangkai paket, mengatur nilai/
 
 ## 5. Functional Requirements (FR)
 
-Prioritas **P0** berarti wajib untuk penerimaan MVP UAS. **P1-usulan** berarti pendukung yang belum menjadi komitmen MVP. Seluruh FR di bawah adalah P0 kecuali dinyatakan lain. UTS hanya mencakup representasi tampilannya, bukan bukti integrasi berfungsi.
+Prioritas **P0** berarti wajib untuk MVP ya
 
 ### 5.1 Akun, personalisasi, dan katalog
 
@@ -170,8 +170,6 @@ Pemakaian kata “mengikuti UTBK” merujuk kemampuan mengatur subtes/waktu, buk
 
 ## 7. Model status dan data konseptual
 
-Status percobaan yang diusulkan: belum mulai → berlangsung → selesai menunggu esai → final. Paket tanpa esai dapat langsung final. “Waktu habis” menjadi alasan penyelesaian, bukan percobaan baru. “Putus koneksi” merupakan kondisi sinkronisasi, bukan jeda timer.
-
 Data minimum yang diperlukan:
 
 | Kelompok       | Data utama                                                                                         |
@@ -189,8 +187,6 @@ Data minimum yang diperlukan:
 Ini model konseptual untuk kebutuhan produk; bukan keputusan skema tabel database.
 
 ## 8. Non-Functional Requirements (NFR)
-
-NFR berkategori **usulan angka** harus ditinjau sebelum menjadi target kontraktual. Angka tersebut bukan hasil pengukuran VPS yang belum dipilih. Target 100 akun tidak berarti 100 peserta bersamaan.
 
 | ID     | Kebutuhan               | Kriteria verifikasi                                                                                                                                                                                                                                                                                                                                   | Status                                    |
 | ------ | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
@@ -227,5 +223,3 @@ Pembagian berikut adalah usulan area kepemilikan, bukan penugasan nama. Setiap o
 | 4       | Petunjuk dan ruang ujian                                               | Timer, input lima tipe soal, penyimpanan/pemulihan, pengiriman       |
 | 5       | Soal/impor, penilaian esai, dan pemberian status member untuk pengajar | Validasi konten, file, daftar penilaian, pencatatan pemberian member |
 | 6       | Admin pengguna/member/paket serta hasil/leaderboard                    | Publikasi paket, aturan nilai, agregasi hasil                        |
-
-Area anggota 6 cukup besar; sebelum pengerjaan, hasil/leaderboard dapat dipindahkan ke anggota 2 atau dikerjakan bersama anggota 4. Aturan data, akun, dan penilaian perlu disepakati bersama agar pembagian halaman tidak menghasilkan enam bagian yang sulit dihubungkan.

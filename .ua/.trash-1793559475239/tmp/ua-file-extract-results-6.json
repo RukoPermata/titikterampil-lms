@@ -1,0 +1,1787 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/components/Landing.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 191,
+      "functions": [
+        {
+          "name": "Landing",
+          "startLine": 12,
+          "endLine": 199,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Landing",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Landing",
+          "callee": "levels.map",
+          "lineNumber": 107
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ModulePage.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 134,
+      "nonEmptyLines": 126,
+      "functions": [
+        {
+          "name": "ModulePage",
+          "startLine": 28,
+          "endLine": 134,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ModulePage",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "ModulePage",
+          "callee": "findPage",
+          "lineNumber": 31
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "getRecord",
+          "lineNumber": 37
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "pages.filter",
+          "lineNumber": 53
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "questions[0].options.map",
+          "lineNumber": 81
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "list.map",
+          "lineNumber": 92
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "String(index + 1).padStart",
+          "lineNumber": 94
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "String",
+          "lineNumber": 94
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "item.grades.join",
+          "lineNumber": 98
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "related.map",
+          "lineNumber": 124
+        },
+        {
+          "caller": "ModulePage",
+          "callee": "demoHref",
+          "lineNumber": 125
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/data/mock.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 378,
+      "nonEmptyLines": 366,
+      "functions": [
+        {
+          "name": "getRecord",
+          "startLine": 374,
+          "endLine": 378,
+          "params": [
+            "collection",
+            "id"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "academics",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "users",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "demoAccounts",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "tryouts",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "questions",
+          "line": 185,
+          "isDefault": false
+        },
+        {
+          "name": "vouchers",
+          "line": 236,
+          "isDefault": false
+        },
+        {
+          "name": "transactions",
+          "line": 269,
+          "isDefault": false
+        },
+        {
+          "name": "submissions",
+          "line": 308,
+          "isDefault": false
+        },
+        {
+          "name": "classes",
+          "line": 334,
+          "isDefault": false
+        },
+        {
+          "name": "assignments",
+          "line": 340,
+          "isDefault": false
+        },
+        {
+          "name": "leaderboards",
+          "line": 344,
+          "isDefault": false
+        },
+        {
+          "name": "getRecord",
+          "line": 374,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getRecord",
+          "callee": "Array.isArray",
+          "lineNumber": 375
+        },
+        {
+          "caller": "getRecord",
+          "callee": "collection.find",
+          "lineNumber": 376
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 12,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/auth/actions.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 373,
+      "nonEmptyLines": 335,
+      "functions": [
+        {
+          "name": "validateRegistration",
+          "startLine": 13,
+          "endLine": 91,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "updateProfile",
+          "startLine": 99,
+          "endLine": 175,
+          "params": [
+            "profile"
+          ]
+        },
+        {
+          "name": "getTeacherSummary",
+          "startLine": 184,
+          "endLine": 235,
+          "params": [
+            "teacherId"
+          ]
+        },
+        {
+          "name": "getRegisteredUsers",
+          "startLine": 288,
+          "endLine": 296,
+          "params": []
+        },
+        {
+          "name": "saveRegisteredUser",
+          "startLine": 303,
+          "endLine": 313,
+          "params": [
+            "userData"
+          ]
+        },
+        {
+          "name": "authenticateUser",
+          "startLine": 320,
+          "endLine": 372,
+          "params": [
+            "credentials"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "validateRegistration",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "updateProfile",
+          "line": 99,
+          "isDefault": false
+        },
+        {
+          "name": "getTeacherSummary",
+          "line": 184,
+          "isDefault": false
+        },
+        {
+          "name": "DEMO_ACCOUNTS",
+          "line": 240,
+          "isDefault": false
+        },
+        {
+          "name": "getRegisteredUsers",
+          "line": 288,
+          "isDefault": false
+        },
+        {
+          "name": "saveRegisteredUser",
+          "line": 303,
+          "isDefault": false
+        },
+        {
+          "name": "authenticateUser",
+          "line": 320,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validateRegistration",
+          "callee": "Array.isArray",
+          "lineNumber": 15
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.name ?? '').trim",
+          "lineNumber": 21
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 21
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.email ?? '').trim().toLowerCase",
+          "lineNumber": 22
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.email ?? '').trim",
+          "lineNumber": 22
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 22
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.whatsapp ?? '').trim().replace",
+          "lineNumber": 23
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.whatsapp ?? '').trim",
+          "lineNumber": 23
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 23
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 29
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 33
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "emailPattern.test",
+          "lineNumber": 34
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 35
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.whatsapp ?? '').trim().replace",
+          "lineNumber": 39
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String(input.whatsapp ?? '').trim",
+          "lineNumber": 39
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 39
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 42
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "waPattern.test",
+          "lineNumber": 43
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 44
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 48
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 51
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 53
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "specialCharPattern.test",
+          "lineNumber": 54
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 55
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 59
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 61
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 63
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 73
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "gradeRanges[candidate.level].some",
+          "lineNumber": 75
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 75
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "String",
+          "lineNumber": 75
+        },
+        {
+          "caller": "validateRegistration",
+          "callee": "errors.push",
+          "lineNumber": 77
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "Array.isArray",
+          "lineNumber": 101
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "profile.id.trim",
+          "lineNumber": 104
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String(profile.name ?? '').trim",
+          "lineNumber": 109
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String",
+          "lineNumber": 109
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "gradeRanges[level].some",
+          "lineNumber": 131
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String",
+          "lineNumber": 131
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String",
+          "lineNumber": 131
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String(profile.email).trim().toLowerCase",
+          "lineNumber": 144
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String(profile.email).trim",
+          "lineNumber": 144
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String",
+          "lineNumber": 144
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String(profile.whatsapp).trim().replace",
+          "lineNumber": 145
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String(profile.whatsapp).trim",
+          "lineNumber": 145
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "String",
+          "lineNumber": 145
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "Array.isArray",
+          "lineNumber": 150
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "profile.studyTargets.slice",
+          "lineNumber": 150
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "getRegisteredUsers",
+          "lineNumber": 156
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "registered.findIndex",
+          "lineNumber": 157
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "localStorage.setItem",
+          "lineNumber": 162
+        },
+        {
+          "caller": "updateProfile",
+          "callee": "JSON.stringify",
+          "lineNumber": 162
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "teacherId.trim",
+          "lineNumber": 186
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "Array.isArray",
+          "lineNumber": 190
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "Array.isArray",
+          "lineNumber": 193
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "Array.isArray",
+          "lineNumber": 196
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "classList.filter",
+          "lineNumber": 201
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "teacherClasses.map",
+          "lineNumber": 205
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "assignmentList.filter",
+          "lineNumber": 206
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "teacherClassIds.has",
+          "lineNumber": 206
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "teacherClasses.reduce",
+          "lineNumber": 209
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "Array.isArray",
+          "lineNumber": 210
+        },
+        {
+          "caller": "getTeacherSummary",
+          "callee": "userList.filter",
+          "lineNumber": 213
+        },
+        {
+          "caller": "getRegisteredUsers",
+          "callee": "localStorage.getItem",
+          "lineNumber": 291
+        },
+        {
+          "caller": "getRegisteredUsers",
+          "callee": "JSON.parse",
+          "lineNumber": 292
+        },
+        {
+          "caller": "saveRegisteredUser",
+          "callee": "getRegisteredUsers().filter",
+          "lineNumber": 306
+        },
+        {
+          "caller": "saveRegisteredUser",
+          "callee": "getRegisteredUsers",
+          "lineNumber": 306
+        },
+        {
+          "caller": "saveRegisteredUser",
+          "callee": "list.push",
+          "lineNumber": 307
+        },
+        {
+          "caller": "saveRegisteredUser",
+          "callee": "localStorage.setItem",
+          "lineNumber": 308
+        },
+        {
+          "caller": "saveRegisteredUser",
+          "callee": "JSON.stringify",
+          "lineNumber": 308
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "Array.isArray",
+          "lineNumber": 322
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "String(credentials.email ?? '').trim().toLowerCase",
+          "lineNumber": 326
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "String(credentials.email ?? '').trim",
+          "lineNumber": 326
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "String",
+          "lineNumber": 326
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "String",
+          "lineNumber": 327
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "emailPattern.test",
+          "lineNumber": 334
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "getRegisteredUsers().map",
+          "lineNumber": 343
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "getRegisteredUsers",
+          "lineNumber": 343
+        },
+        {
+          "caller": "authenticateUser",
+          "callee": "allAccounts.find",
+          "lineNumber": 358
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/auth/components/LoginForm.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 217,
+      "nonEmptyLines": 191,
+      "functions": [
+        {
+          "name": "EyeIcon",
+          "startLine": 14,
+          "endLine": 21,
+          "params": []
+        },
+        {
+          "name": "EyeOffIcon",
+          "startLine": 23,
+          "endLine": 30,
+          "params": []
+        },
+        {
+          "name": "LoginForm",
+          "startLine": 32,
+          "endLine": 217,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "LoginForm",
+          "line": 32,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "LoginForm",
+          "callee": "useRouter",
+          "lineNumber": 33
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useDemo",
+          "lineNumber": 34
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 36
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 37
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 38
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 39
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 40
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 41
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 42
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 43
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "useState",
+          "lineNumber": 44
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "Boolean",
+          "lineNumber": 46
+        },
+        {
+          "caller": "checkEmailRules",
+          "callee": "String(val ?? '').trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "checkEmailRules",
+          "callee": "String",
+          "lineNumber": 49
+        },
+        {
+          "caller": "checkEmailRules",
+          "callee": "emailPattern.test",
+          "lineNumber": 52
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setEmail",
+          "lineNumber": 60
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setErrorMessage",
+          "lineNumber": 61
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setEmailTouched",
+          "lineNumber": 63
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setEmailError",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "checkEmailRules",
+          "lineNumber": 64
+        },
+        {
+          "caller": "handleEmailBlur",
+          "callee": "setEmailTouched",
+          "lineNumber": 69
+        },
+        {
+          "caller": "handleEmailBlur",
+          "callee": "setEmailError",
+          "lineNumber": 70
+        },
+        {
+          "caller": "handleEmailBlur",
+          "callee": "checkEmailRules",
+          "lineNumber": 70
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setPassword",
+          "lineNumber": 75
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setErrorMessage",
+          "lineNumber": 76
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setPasswordError",
+          "lineNumber": 78
+        },
+        {
+          "caller": "handlePasswordBlur",
+          "callee": "setPasswordTouched",
+          "lineNumber": 83
+        },
+        {
+          "caller": "handlePasswordBlur",
+          "callee": "setPasswordError",
+          "lineNumber": 84
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 89
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.stopPropagation",
+          "lineNumber": 90
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setErrorMessage",
+          "lineNumber": 93
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setEmailTouched",
+          "lineNumber": 94
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setPasswordTouched",
+          "lineNumber": 95
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "checkEmailRules",
+          "lineNumber": 97
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setEmailError",
+          "lineNumber": 100
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setPasswordError",
+          "lineNumber": 101
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "authenticateUser",
+          "lineNumber": 108
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setErrorMessage",
+          "lineNumber": 110
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsLoading",
+          "lineNumber": 114
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "showToast",
+          "lineNumber": 116
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.push",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "encodeURIComponent",
+          "lineNumber": 118
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setErrorMessage",
+          "lineNumber": 120
+        },
+        {
+          "caller": "handleQuickLogin",
+          "callee": "signIn",
+          "lineNumber": 124
+        },
+        {
+          "caller": "handleQuickLogin",
+          "callee": "router.push",
+          "lineNumber": 125
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "setShowPassword",
+          "lineNumber": 176
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "handleQuickLogin",
+          "lineNumber": 195
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "handleQuickLogin",
+          "lineNumber": 198
+        },
+        {
+          "caller": "LoginForm",
+          "callee": "handleQuickLogin",
+          "lineNumber": 201
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/auth/components/RegisterForm.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 456,
+      "nonEmptyLines": 413,
+      "functions": [
+        {
+          "name": "EyeIcon",
+          "startLine": 21,
+          "endLine": 28,
+          "params": []
+        },
+        {
+          "name": "EyeOffIcon",
+          "startLine": 30,
+          "endLine": 37,
+          "params": []
+        },
+        {
+          "name": "RegisterForm",
+          "startLine": 39,
+          "endLine": 456,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RegisterForm",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "RegisterForm",
+          "callee": "useRouter",
+          "lineNumber": 40
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useDemo",
+          "lineNumber": 41
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 43
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 44
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 45
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 46
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 47
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 48
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 49
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 51
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 52
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 53
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 54
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 55
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 58
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 59
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 60
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 61
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 63
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 64
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 65
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "useState",
+          "lineNumber": 66
+        },
+        {
+          "caller": "checkNameRules",
+          "callee": "String(val ?? '').trim",
+          "lineNumber": 74
+        },
+        {
+          "caller": "checkNameRules",
+          "callee": "String",
+          "lineNumber": 74
+        },
+        {
+          "caller": "checkEmailRules",
+          "callee": "String(val ?? '').trim",
+          "lineNumber": 86
+        },
+        {
+          "caller": "checkEmailRules",
+          "callee": "String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "checkEmailRules",
+          "callee": "emailPattern.test",
+          "lineNumber": 89
+        },
+        {
+          "caller": "handleNameChange",
+          "callee": "setName",
+          "lineNumber": 97
+        },
+        {
+          "caller": "handleNameChange",
+          "callee": "setNameTouched",
+          "lineNumber": 98
+        },
+        {
+          "caller": "handleNameChange",
+          "callee": "setNameError",
+          "lineNumber": 99
+        },
+        {
+          "caller": "handleNameChange",
+          "callee": "checkNameRules",
+          "lineNumber": 99
+        },
+        {
+          "caller": "handleNameBlur",
+          "callee": "setNameTouched",
+          "lineNumber": 103
+        },
+        {
+          "caller": "handleNameBlur",
+          "callee": "setNameError",
+          "lineNumber": 104
+        },
+        {
+          "caller": "handleNameBlur",
+          "callee": "checkNameRules",
+          "lineNumber": 104
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setEmail",
+          "lineNumber": 109
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setEmailTouched",
+          "lineNumber": 110
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "setEmailError",
+          "lineNumber": 111
+        },
+        {
+          "caller": "handleEmailChange",
+          "callee": "checkEmailRules",
+          "lineNumber": 111
+        },
+        {
+          "caller": "handleEmailBlur",
+          "callee": "setEmailTouched",
+          "lineNumber": 115
+        },
+        {
+          "caller": "handleEmailBlur",
+          "callee": "setEmailError",
+          "lineNumber": 116
+        },
+        {
+          "caller": "handleEmailBlur",
+          "callee": "checkEmailRules",
+          "lineNumber": 116
+        },
+        {
+          "caller": "checkWhatsappRules",
+          "callee": "String(val ?? '').trim().replace",
+          "lineNumber": 125
+        },
+        {
+          "caller": "checkWhatsappRules",
+          "callee": "String(val ?? '').trim",
+          "lineNumber": 125
+        },
+        {
+          "caller": "checkWhatsappRules",
+          "callee": "String",
+          "lineNumber": 125
+        },
+        {
+          "caller": "checkWhatsappRules",
+          "callee": "waPattern.test",
+          "lineNumber": 128
+        },
+        {
+          "caller": "handleWhatsappChange",
+          "callee": "e.target.value.replace",
+          "lineNumber": 135
+        },
+        {
+          "caller": "handleWhatsappChange",
+          "callee": "setWhatsapp",
+          "lineNumber": 136
+        },
+        {
+          "caller": "handleWhatsappChange",
+          "callee": "setWhatsappTouched",
+          "lineNumber": 137
+        },
+        {
+          "caller": "handleWhatsappChange",
+          "callee": "setWhatsappError",
+          "lineNumber": 138
+        },
+        {
+          "caller": "handleWhatsappChange",
+          "callee": "checkWhatsappRules",
+          "lineNumber": 138
+        },
+        {
+          "caller": "handleWhatsappBlur",
+          "callee": "setWhatsappTouched",
+          "lineNumber": 142
+        },
+        {
+          "caller": "handleWhatsappBlur",
+          "callee": "setWhatsappError",
+          "lineNumber": 143
+        },
+        {
+          "caller": "handleWhatsappBlur",
+          "callee": "checkWhatsappRules",
+          "lineNumber": 143
+        },
+        {
+          "caller": "checkPasswordRules",
+          "callee": "specialCharPattern.test",
+          "lineNumber": 154
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setPassword",
+          "lineNumber": 166
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setPasswordTouched",
+          "lineNumber": 167
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "checkPasswordRules",
+          "lineNumber": 170
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setPasswordError",
+          "lineNumber": 171
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setConfirmError",
+          "lineNumber": 176
+        },
+        {
+          "caller": "handlePasswordChange",
+          "callee": "setConfirmError",
+          "lineNumber": 178
+        },
+        {
+          "caller": "handleConfirmChange",
+          "callee": "setConfirmPassword",
+          "lineNumber": 189
+        },
+        {
+          "caller": "handleConfirmChange",
+          "callee": "setConfirmError",
+          "lineNumber": 193
+        },
+        {
+          "caller": "handleConfirmChange",
+          "callee": "setConfirmError",
+          "lineNumber": 195
+        },
+        {
+          "caller": "handleConfirmBlur",
+          "callee": "setConfirmTouched",
+          "lineNumber": 203
+        },
+        {
+          "caller": "handleConfirmBlur",
+          "callee": "setConfirmError",
+          "lineNumber": 205
+        },
+        {
+          "caller": "handleConfirmBlur",
+          "callee": "setConfirmError",
+          "lineNumber": 207
+        },
+        {
+          "caller": "handleConfirmBlur",
+          "callee": "setConfirmError",
+          "lineNumber": 209
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "setLevel",
+          "lineNumber": 214
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "setGrade",
+          "lineNumber": 217
+        },
+        {
+          "caller": "handleLevelChange",
+          "callee": "String",
+          "lineNumber": 217
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 223
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.stopPropagation",
+          "lineNumber": 224
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setErrorMessage",
+          "lineNumber": 226
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setNameTouched",
+          "lineNumber": 227
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setEmailTouched",
+          "lineNumber": 228
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setWhatsappTouched",
+          "lineNumber": 229
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setPasswordTouched",
+          "lineNumber": 230
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setConfirmTouched",
+          "lineNumber": 231
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "checkNameRules",
+          "lineNumber": 233
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "checkEmailRules",
+          "lineNumber": 234
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "checkWhatsappRules",
+          "lineNumber": 235
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "checkPasswordRules",
+          "lineNumber": 236
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setNameError",
+          "lineNumber": 245
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setEmailError",
+          "lineNumber": 246
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setWhatsappError",
+          "lineNumber": 247
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setPasswordError",
+          "lineNumber": 248
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setConfirmError",
+          "lineNumber": 249
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "validateRegistration",
+          "lineNumber": 254
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setErrorMessage",
+          "lineNumber": 264
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsLoading",
+          "lineNumber": 268
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "Date.now",
+          "lineNumber": 272
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "saveRegisteredUser",
+          "lineNumber": 282
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "signIn",
+          "lineNumber": 283
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "showToast",
+          "lineNumber": 285
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.push",
+          "lineNumber": 287
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "setPasswordTouched",
+          "lineNumber": 362
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "setPasswordError",
+          "lineNumber": 363
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "checkPasswordRules",
+          "lineNumber": 363
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "setShowPassword",
+          "lineNumber": 370
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "setShowConfirmPassword",
+          "lineNumber": 400
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "handleLevelChange",
+          "lineNumber": 414
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "setGrade",
+          "lineNumber": 428
+        },
+        {
+          "caller": "RegisterForm",
+          "callee": "(GRADE_OPTIONS[level] || []).map",
+          "lineNumber": 430
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/auth/components/TwoFactorForm.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 163,
+      "nonEmptyLines": 143,
+      "functions": [
+        {
+          "name": "TwoFactorContent",
+          "startLine": 13,
+          "endLine": 155,
+          "params": []
+        },
+        {
+          "name": "TwoFactorForm",
+          "startLine": 157,
+          "endLine": 163,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TwoFactorForm",
+          "line": 157,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useRouter",
+          "lineNumber": 14
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useSearchParams",
+          "lineNumber": 15
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useDemo",
+          "lineNumber": 16
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "searchParams.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "searchParams.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useState",
+          "lineNumber": 21
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useState",
+          "lineNumber": 22
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "useEffect",
+          "lineNumber": 27
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "setInterval",
+          "lineNumber": 29
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "setTimer",
+          "lineNumber": 30
+        },
+        {
+          "caller": "TwoFactorContent",
+          "callee": "clearInterval",
+          "lineNumber": 32
+        },
+        {
+          "caller": "handleOtpChange",
+          "callee": "e.target.value.replace(/\\D/g, '').slice",
+          "lineNumber": 36
+        },
+        {
+          "caller": "handleOtpChange",
+          "callee": "e.target.value.replace",
+          "lineNumber": 36
+        },
+        {
+          "caller": "handleOtpChange",
+          "callee": "setOtp",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleOtpChange",
+          "callee": "setError",
+          "lineNumber": 39
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.preventDefault",
+          "lineNumber": 45
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "e.stopPropagation",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 48
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setError",
+          "lineNumber": 51
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "setIsSubmitting",
+          "lineNumber": 55
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "showToast",
+          "lineNumber": 59
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "signIn",
+          "lineNumber": 61
+        },
+        {
+          "caller": "handleSubmit",
+          "callee": "router.push",
+          "lineNumber": 62
+        },
+        {
+          "caller": "handleResend",
+          "callee": "setTimer",
+          "lineNumber": 67
+        },
+        {
+          "caller": "handleResend",
+          "callee": "setError",
+          "lineNumber": 68
+        },
+        {
+          "caller": "handleResend",
+          "callee": "setOtp",
+          "lineNumber": 69
+        },
+        {
+          "caller": "handleResend",
+          "callee": "showToast",
+          "lineNumber": 71
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/features/cbt/components/TryoutCatalog.jsx",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 31,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "TryoutCatalog",
+          "startLine": 5,
+          "endLine": 31,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TryoutCatalog",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TryoutCatalog",
+          "callee": "tryouts.map",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

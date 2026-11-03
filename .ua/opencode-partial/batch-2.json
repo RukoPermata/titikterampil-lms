@@ -1,0 +1,193 @@
+{
+  "batchIndex": 2,
+  "nodes": [
+    {
+      "id": "file:drizzle.config.js",
+      "type": "config",
+      "name": "DrizzleConfig",
+      "filePath": "drizzle.config.js",
+      "summary": "Drizzle ORM configuration file. Sets output directory to ./drizzle, schema path to ./app/db/schema, dialect to PostgreSQL, and reads DATABASE_URL from environment variables for DB credentials.",
+      "tags": ["drizzle", "orm", "postgresql", "config", "database"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:eslint.config.mjs",
+      "type": "config",
+      "name": "ESLintConfig",
+      "filePath": "eslint.config.mjs",
+      "summary": "ESLint flat configuration using eslint-config-next/core-web-vitals preset. Ignores .next/, out/, build/ directories and next-env.d.ts.",
+      "tags": ["eslint", "linting", "config", "next.js"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:next.config.mjs",
+      "type": "config",
+      "name": "NextConfig",
+      "filePath": "next.config.mjs",
+      "summary": "Next.js configuration. Enables cacheComponents and partialPrefetching. Configures Turbopack with @tailwindcss/turbopack loader for CSS files.",
+      "tags": ["next.js", "config", "turbopack", "tailwindcss"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:postcss.config.mjs",
+      "type": "config",
+      "name": "PostCSSConfig",
+      "filePath": "postcss.config.mjs",
+      "summary": "PostCSS configuration enabling @tailwindcss/postcss plugin for Tailwind CSS v4 processing.",
+      "tags": ["postcss", "tailwindcss", "config", "css"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/admin/academics/page.jsx",
+      "type": "file",
+      "name": "AcademicsPage",
+      "filePath": "src/app/admin/academics/page.jsx",
+      "summary": "Admin stub page for academic structure management (P20). Currently renders ModulePage placeholder. Planned: CRUD for subjects with grade level validation (SD 1-6, SMP 7-9, SMA 10-12).",
+      "tags": ["admin", "academics", "stub", "P20"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/admin/classes/page.jsx",
+      "type": "file",
+      "name": "AdminClassesPage",
+      "filePath": "src/app/admin/classes/page.jsx",
+      "summary": "Admin stub page for class management (P21). Currently renders ModulePage placeholder. Planned: CRUD for classes, teacher and student placement via assignClassMembers.",
+      "tags": ["admin", "classes", "stub", "P21"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/admin/dashboard/page.jsx",
+      "type": "file",
+      "name": "AdminDashboardPage",
+      "filePath": "src/app/admin/dashboard/page.jsx",
+      "summary": "Admin stub dashboard page (P18). Currently renders ModulePage placeholder. Planned: summary statistics for users, classes, and activity from shared data sources.",
+      "tags": ["admin", "dashboard", "stub", "P18"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/admin/layout.jsx",
+      "type": "file",
+      "name": "AdminLayout",
+      "filePath": "src/app/admin/layout.jsx",
+      "summary": "Next.js layout component for all admin routes. Sets requiredRole to 'admin' and delegates session reading, access guarding, and navigation rendering to the shared DashboardShell component.",
+      "tags": ["admin", "layout", "auth-guard", "navigation"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "function:src/app/admin/layout.jsx:AdminLayout",
+      "type": "function",
+      "name": "AdminLayout",
+      "filePath": "src/app/admin/layout.jsx",
+      "summary": "Default export Next.js layout. Wraps child pages with DashboardShell using role='admin'.",
+      "tags": ["admin", "layout", "react-component"],
+      "complexity": "simple",
+      "language": "javascript"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:drizzle.config.js",
+      "target": "file:src/app/db/schema/users.js",
+      "type": "configures",
+      "weight": 0.9
+    },
+    {
+      "source": "file:next.config.mjs",
+      "target": "file:postcss.config.mjs",
+      "type": "related",
+      "weight": 0.5
+    },
+    {
+      "source": "file:next.config.mjs",
+      "target": "file:src/app/layout.jsx",
+      "type": "configures",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/admin/academics/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/admin/classes/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/admin/dashboard/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/components/DashboardShell",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "function:src/app/admin/layout.jsx:AdminLayout",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/dashboard/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/academics/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/classes/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/questions/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/reports/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/tryouts/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/layout.jsx",
+      "target": "file:src/app/admin/users/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:eslint.config.mjs",
+      "target": "file:next.config.mjs",
+      "type": "related",
+      "weight": 0.3
+    }
+  ]
+}

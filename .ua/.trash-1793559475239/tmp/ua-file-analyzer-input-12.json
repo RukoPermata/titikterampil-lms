@@ -1,0 +1,14 @@
+{
+  "projectRoot": "D:\\Project\\TitikTerampil\\dev\\titikterampil-lms",
+  "batchFiles": [
+    {
+      "path": "src/app/globals.css",
+      "language": "css",
+      "sizeLines": 1378,
+      "fileCategory": "markup"
+    }
+  ],
+  "batchImportData": {
+    "src/app/globals.css": []
+  }
+}

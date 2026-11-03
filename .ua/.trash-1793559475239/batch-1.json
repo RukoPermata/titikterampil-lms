@@ -1,0 +1,490 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/app/admin/questions/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/admin/questions/page.jsx",
+      "summary": "Menyediakan bank soal pilihan tunggal dengan pencarian, filter paket, serta form tambah/edit di state React. Validasi memakai saveQuestion; perubahan belum disimpan bersama atau ke server, dan penghapusan ditolak saat soal masih terkait paket.",
+      "tags": [
+        "admin",
+        "bank-soal",
+        "state-lokal"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/admin/questions/page.jsx:QuestionsPage",
+      "type": "function",
+      "name": "QuestionsPage",
+      "filePath": "src/app/admin/questions/page.jsx",
+      "lineRange": [
+        17,
+        368
+      ],
+      "summary": "Menyediakan bank soal pilihan tunggal dengan pencarian, filter paket, serta form tambah/edit di state React. Validasi memakai saveQuestion; perubahan belum disimpan bersama atau ke server, dan penghapusan ditolak saat soal masih terkait paket.",
+      "tags": [
+        "admin",
+        "bank-soal",
+        "state-lokal"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/admin/reports/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/admin/reports/page.jsx",
+      "summary": "Menyajikan rekap hasil contoh dengan filter paket, pencarian peserta, rata-rata nilai, dan persentase lulus menggunakan ambang tetap 70. Laporan berasal dari lima hasil lokal dan buildReport, belum dari percobaan CBT sebenarnya.",
+      "tags": [
+        "admin",
+        "laporan",
+        "data-contoh"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/admin/reports/page.jsx:ReportsPage",
+      "type": "function",
+      "name": "ReportsPage",
+      "filePath": "src/app/admin/reports/page.jsx",
+      "lineRange": [
+        46,
+        225
+      ],
+      "summary": "Menyajikan rekap hasil contoh dengan filter paket, pencarian peserta, rata-rata nilai, dan persentase lulus menggunakan ambang tetap 70. Laporan berasal dari lima hasil lokal dan buildReport, belum dari percobaan CBT sebenarnya.",
+      "tags": [
+        "admin",
+        "laporan",
+        "data-contoh"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/admin/tryouts/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/admin/tryouts/page.jsx",
+      "summary": "Mengelola paket tryout melalui pencarian, filter jenjang, dan form tambah/edit di state lokal dengan validasi durasi serta relasi soal. Form masih memakai SD kelas 1–6 dan hanya SD/SMP/SMA, sehingga belum mengikuti seluruh segmentasi PRD.",
+      "tags": [
+        "admin",
+        "paket-tryout",
+        "state-lokal"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/app/admin/tryouts/page.jsx:TryoutsPage",
+      "type": "function",
+      "name": "TryoutsPage",
+      "filePath": "src/app/admin/tryouts/page.jsx",
+      "lineRange": [
+        15,
+        367
+      ],
+      "summary": "Mengelola paket tryout melalui pencarian, filter jenjang, dan form tambah/edit di state lokal dengan validasi durasi serta relasi soal. Form masih memakai SD kelas 1–6 dan hanya SD/SMP/SMA, sehingga belum mengikuti seluruh segmentasi PRD.",
+      "tags": [
+        "admin",
+        "paket-tryout",
+        "state-lokal"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/app/admin/users/page.jsx",
+      "type": "file",
+      "name": "page.jsx",
+      "filePath": "src/app/admin/users/page.jsx",
+      "summary": "Kerangka halaman manajemen pengguna yang merender pratinjau ModulePage P19. Pencarian, CRUD akun, validasi email unik, dan perubahan peran masih berupa TODO.",
+      "tags": [
+        "admin",
+        "pengguna",
+        "kerangka"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/admin/users/page.jsx:UsersPage",
+      "type": "function",
+      "name": "UsersPage",
+      "filePath": "src/app/admin/users/page.jsx",
+      "lineRange": [
+        15,
+        28
+      ],
+      "summary": "Kerangka halaman manajemen pengguna yang merender pratinjau ModulePage P19. Pencarian, CRUD akun, validasi email unik, dan perubahan peran masih berupa TODO.",
+      "tags": [
+        "admin",
+        "pengguna",
+        "kerangka"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/grading/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/grading/route.js",
+      "summary": "Endpoint GET data pengumpulan tugas/esai contoh; parameter id memilih satu entri atau mengembalikan not_found dalam badan JSON. Tanpa id mengembalikan seluruh submissions; belum ada penyimpanan penilaian atau pemeriksaan peran.",
+      "tags": [
+        "api-handler",
+        "penilaian",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/grading/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/grading/route.js",
+      "lineRange": [
+        9,
+        26
+      ],
+      "summary": "Endpoint GET data pengumpulan tugas/esai contoh; parameter id memilih satu entri atau mengembalikan not_found dalam badan JSON. Tanpa id mengembalikan seluruh submissions; belum ada penyimpanan penilaian atau pemeriksaan peran.",
+      "tags": [
+        "api-handler",
+        "penilaian",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/leaderboard/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/leaderboard/route.js",
+      "summary": "Endpoint GET leaderboard contoh menurut parameter level, dengan SMA sebagai nilai bawaan dan fallback. Peringkat dibaca dari data statis, belum dihitung dari percobaan final peserta.",
+      "tags": [
+        "api-handler",
+        "leaderboard",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/leaderboard/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/leaderboard/route.js",
+      "lineRange": [
+        9,
+        20
+      ],
+      "summary": "Endpoint GET leaderboard contoh menurut parameter level, dengan SMA sebagai nilai bawaan dan fallback. Peringkat dibaca dari data statis, belum dihitung dari percobaan final peserta.",
+      "tags": [
+        "api-handler",
+        "leaderboard",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/questions/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/questions/route.js",
+      "summary": "Endpoint GET daftar soal contoh, dengan filter opsional tryoutId serta jumlah hasil. Handler hanya membaca data mock dan belum memeriksa akses ujian atau menyembunyikan kunci jawaban.",
+      "tags": [
+        "api-handler",
+        "bank-soal",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/questions/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/questions/route.js",
+      "lineRange": [
+        9,
+        22
+      ],
+      "summary": "Endpoint GET daftar soal contoh, dengan filter opsional tryoutId serta jumlah hasil. Handler hanya membaca data mock dan belum memeriksa akses ujian atau menyembunyikan kunci jawaban.",
+      "tags": [
+        "api-handler",
+        "bank-soal",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/transactions/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/transactions/route.js",
+      "summary": "Endpoint GET seluruh transaksi contoh beserta jumlahnya. Belum menyediakan mutasi, integrasi pembayaran, atau pembatasan transaksi per pemilik.",
+      "tags": [
+        "api-handler",
+        "transaksi",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/transactions/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/transactions/route.js",
+      "lineRange": [
+        9,
+        15
+      ],
+      "summary": "Endpoint GET seluruh transaksi contoh beserta jumlahnya. Belum menyediakan mutasi, integrasi pembayaran, atau pembatasan transaksi per pemilik.",
+      "tags": [
+        "api-handler",
+        "transaksi",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/tryouts/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/tryouts/route.js",
+      "summary": "Endpoint GET katalog paket contoh dengan filter jenjang opsional melalui parameter level. Belum menerapkan pembatasan akses peserta menurut profil maupun status member.",
+      "tags": [
+        "api-handler",
+        "paket-tryout",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/tryouts/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/tryouts/route.js",
+      "lineRange": [
+        9,
+        22
+      ],
+      "summary": "Endpoint GET katalog paket contoh dengan filter jenjang opsional melalui parameter level. Belum menerapkan pembatasan akses peserta menurut profil maupun status member.",
+      "tags": [
+        "api-handler",
+        "paket-tryout",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/user/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/user/route.js",
+      "summary": "Endpoint GET profil contoh berdasarkan parameter id, memakai student-demo secara bawaan dan pengguna pertama saat id tidak cocok. Belum terhubung dengan sesi pengguna yang terautentikasi.",
+      "tags": [
+        "api-handler",
+        "profil",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/user/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/user/route.js",
+      "lineRange": [
+        9,
+        19
+      ],
+      "summary": "Endpoint GET profil contoh berdasarkan parameter id, memakai student-demo secara bawaan dan pengguna pertama saat id tidak cocok. Belum terhubung dengan sesi pengguna yang terautentikasi.",
+      "tags": [
+        "api-handler",
+        "profil",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/api/vouchers/route.js",
+      "type": "file",
+      "name": "route.js",
+      "filePath": "src/app/api/vouchers/route.js",
+      "summary": "Endpoint GET seluruh voucher contoh beserta jumlahnya untuk kebutuhan tampilan. Belum memvalidasi penukaran, kuota, atau masa berlaku voucher.",
+      "tags": [
+        "api-handler",
+        "voucher",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/vouchers/route.js:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/vouchers/route.js",
+      "lineRange": [
+        9,
+        15
+      ],
+      "summary": "Endpoint GET seluruh voucher contoh beserta jumlahnya untuk kebutuhan tampilan. Belum memvalidasi penukaran, kuota, atau masa berlaku voucher.",
+      "tags": [
+        "api-handler",
+        "voucher",
+        "data-contoh"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/admin/questions/page.jsx",
+      "target": "function:src/app/admin/questions/page.jsx:QuestionsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/admin/questions/page.jsx",
+      "target": "function:src/app/admin/questions/page.jsx:QuestionsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/reports/page.jsx",
+      "target": "function:src/app/admin/reports/page.jsx:ReportsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/admin/reports/page.jsx",
+      "target": "function:src/app/admin/reports/page.jsx:ReportsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/tryouts/page.jsx",
+      "target": "function:src/app/admin/tryouts/page.jsx:TryoutsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/admin/tryouts/page.jsx",
+      "target": "function:src/app/admin/tryouts/page.jsx:TryoutsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/admin/users/page.jsx",
+      "target": "function:src/app/admin/users/page.jsx:UsersPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/admin/users/page.jsx",
+      "target": "function:src/app/admin/users/page.jsx:UsersPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/grading/route.js",
+      "target": "function:src/app/api/grading/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/grading/route.js",
+      "target": "function:src/app/api/grading/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/leaderboard/route.js",
+      "target": "function:src/app/api/leaderboard/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/leaderboard/route.js",
+      "target": "function:src/app/api/leaderboard/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/questions/route.js",
+      "target": "function:src/app/api/questions/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/questions/route.js",
+      "target": "function:src/app/api/questions/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/transactions/route.js",
+      "target": "function:src/app/api/transactions/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/transactions/route.js",
+      "target": "function:src/app/api/transactions/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/tryouts/route.js",
+      "target": "function:src/app/api/tryouts/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/tryouts/route.js",
+      "target": "function:src/app/api/tryouts/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/user/route.js",
+      "target": "function:src/app/api/user/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/user/route.js",
+      "target": "function:src/app/api/user/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/vouchers/route.js",
+      "target": "function:src/app/api/vouchers/route.js:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/api/vouchers/route.js",
+      "target": "function:src/app/api/vouchers/route.js:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

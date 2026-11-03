@@ -1,0 +1,63 @@
+{
+  "projectRoot": "D:\\Project\\TitikTerampil\\dev\\titikterampil-lms",
+  "batchImportData": {
+    "drizzle.config.js": [],
+    "eslint.config.mjs": [],
+    "next.config.mjs": [],
+    "postcss.config.mjs": [],
+    "src/app/admin/academics/page.jsx": [],
+    "src/app/admin/classes/page.jsx": [],
+    "src/app/admin/dashboard/page.jsx": [],
+    "src/app/admin/layout.jsx": []
+  },
+  "batchFiles": [
+    {
+      "path": "drizzle.config.js",
+      "language": "javascript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "language": "javascript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "next.config.mjs",
+      "language": "javascript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "language": "javascript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/admin/academics/page.jsx",
+      "language": "javascript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/admin/classes/page.jsx",
+      "language": "javascript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/admin/dashboard/page.jsx",
+      "language": "javascript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/admin/layout.jsx",
+      "language": "javascript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    }
+  ]
+}

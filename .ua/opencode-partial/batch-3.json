@@ -1,0 +1,191 @@
+{
+  "batchIndex": 3,
+  "nodes": [
+    {
+      "id": "file:src/app/db/schema/users.js",
+      "type": "file",
+      "name": "UsersSchema",
+      "filePath": "src/app/db/schema/users.js",
+      "summary": "Drizzle ORM table schema for the 'users' PostgreSQL table. Defines columns: id (serial primary key), whatsapp_id (varchar 50, not null), fullname (varchar 255, not null).",
+      "tags": ["database", "schema", "drizzle", "postgresql", "users"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "schema:src/app/db/schema/users.js:usersTable",
+      "type": "schema",
+      "name": "usersTable",
+      "filePath": "src/app/db/schema/users.js",
+      "summary": "Drizzle pgTable definition for 'users'. Columns: id (serial PK), whatsapp_id (varchar 50), fullname (varchar 255).",
+      "tags": ["table", "users", "drizzle", "postgresql"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/index.js",
+      "type": "file",
+      "name": "DbEntry",
+      "filePath": "src/app/index.js",
+      "summary": "Database entry point. Loads dotenv config and initializes a Drizzle ORM connection to PostgreSQL using DATABASE_URL environment variable via drizzle-orm/node-postgres.",
+      "tags": ["database", "drizzle", "entry-point", "postgresql"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/layout.jsx",
+      "type": "file",
+      "name": "RootLayout",
+      "filePath": "src/app/layout.jsx",
+      "summary": "Next.js App Router root layout. Configures Geist and Geist Mono Google Fonts as CSS variables, sets default metadata (title/description), and wraps all pages in an HTML shell with full-height flex column body.",
+      "tags": ["layout", "root", "next.js", "fonts", "metadata"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "function:src/app/layout.jsx:RootLayout",
+      "type": "function",
+      "name": "RootLayout",
+      "filePath": "src/app/layout.jsx",
+      "summary": "Default export root layout component. Renders html/body shell with Geist font variables applied.",
+      "tags": ["layout", "root", "react-component"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/login/page.jsx",
+      "type": "file",
+      "name": "LoginPage",
+      "filePath": "src/app/login/page.jsx",
+      "summary": "Public login page (P02). Thin wrapper that renders the LoginForm feature component. Supports email/password credentials and demo access. Author: Kaisar Rayfa.",
+      "tags": ["auth", "login", "public", "P02"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/not-found.jsx",
+      "type": "file",
+      "name": "NotFound",
+      "filePath": "src/app/not-found.jsx",
+      "summary": "Next.js custom 404 page. Renders a centered panel with a 404 message, descriptive text in Indonesian, and a link back to the home route (/). Accessible keyboard navigation maintained.",
+      "tags": ["404", "error", "not-found", "public"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/page.jsx",
+      "type": "file",
+      "name": "HomePage",
+      "filePath": "src/app/page.jsx",
+      "summary": "Root landing page (P01). Contains a git merge conflict — HEAD branch shows the default Next.js scaffold with next/image, while the feature branch (fa9bf552) imports the Landing component from @/src/components/Landing. Author: Kaisar Rayfa.",
+      "tags": ["landing", "home", "public", "P01", "merge-conflict"],
+      "complexity": "moderate",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/register/page.jsx",
+      "type": "file",
+      "name": "RegisterPage",
+      "filePath": "src/app/register/page.jsx",
+      "summary": "Public student registration page (P03). Thin wrapper that renders the RegisterForm feature component. Planned: form with name, email, password, education level, and grade with validation. Author: Kaisar Rayfa.",
+      "tags": ["auth", "register", "public", "P03"],
+      "complexity": "simple",
+      "language": "javascript"
+    },
+    {
+      "id": "file:src/app/student/assignments/[id]/page.jsx",
+      "type": "file",
+      "name": "AssignmentPage",
+      "filePath": "src/app/student/assignments/[id]/page.jsx",
+      "summary": "Dynamic student assignment page (P12). Server component stub that reads the [id] route param and renders ModulePage placeholder. Planned: task instructions, submission form, deadline, and grade display. Author: Fityah Bayoediansyah.",
+      "tags": ["student", "assignments", "dynamic-route", "stub", "P12"],
+      "complexity": "simple",
+      "language": "javascript"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/app/db/schema/users.js",
+      "target": "schema:src/app/db/schema/users.js:usersTable",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/index.js",
+      "target": "file:src/app/db/schema/users.js",
+      "type": "depends_on",
+      "weight": 0.7
+    },
+    {
+      "source": "file:drizzle.config.js",
+      "target": "file:src/app/db/schema/users.js",
+      "type": "configures",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "function:src/app/layout.jsx:RootLayout",
+      "type": "contains",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "file:src/app/login/page.jsx",
+      "type": "serves",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "file:src/app/register/page.jsx",
+      "type": "serves",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "file:src/app/page.jsx",
+      "type": "serves",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/login/page.jsx",
+      "target": "file:src/features/auth/components/LoginForm",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/register/page.jsx",
+      "target": "file:src/features/auth/components/RegisterForm",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/page.jsx",
+      "target": "file:src/components/Landing",
+      "type": "imports",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/not-found.jsx",
+      "target": "file:src/app/page.jsx",
+      "type": "routes",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/student/assignments/[id]/page.jsx",
+      "target": "file:src/components/ModulePage",
+      "type": "imports",
+      "weight": 0.9
+    },
+    {
+      "source": "file:src/app/layout.jsx",
+      "target": "file:src/app/not-found.jsx",
+      "type": "serves",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/index.js",
+      "target": "file:drizzle.config.js",
+      "type": "depends_on",
+      "weight": 0.6
+    }
+  ]
+}
