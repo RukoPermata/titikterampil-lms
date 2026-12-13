@@ -14,6 +14,9 @@ Platform CBT (*Computer-Based Test*) dan Try Out untuk **Bimbingan Belajar Titik
 Dibutuhkan Node.js 20.9 atau lebih baru dan npm.
 
 ```sh
+# Masuk ke direktori frontend Next.js
+cd web
+
 # Instalasi dependensi
 npm install
 
@@ -23,7 +26,7 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000) pada browser Anda.
 
-Pemeriksaan kualitas kode:
+Pemeriksaan kualitas kode (dijalankan dari direktori `web/`):
 ```sh
 npm test          # Menjalankan pengujian otomatis unit test
 npm run lint      # Pemeriksaan linting ESLint
@@ -39,49 +42,48 @@ npm run build     # Kompilasi produksi Next.js
 
 ---
 
-## 3. Struktur Direktori Proyek (`src/app/`)
+## 3. Struktur Direktori Proyek (`web/` & `api/`)
 
-Proyek mengadopsi struktur resmi Next.js dengan folder `src/app/`:
+Proyek menggunakan struktur monorepo sederhana untuk memisahkan frontend Next.js (`web/`) dan backend NestJS (`api/`):
 
 ```text
 titikterampil-lms/
-├── public/                 # Aset statis (logo, ikon, gambar ilustrasi)
-├── docs/                   # Dokumentasi PRD, panduan kerja, dan pembagian tugas
+├── docs/                       # Dokumentasi PRD dan spesifikasi API
+├── compose.yml                 # Orkestrasi container (web, api, postgres, valkey)
+├── example.env                 # Contoh variabel lingkungan root
 │
-├── src/
-│   ├── app/                # URL routing, halaman, dan layout
-│   │   ├── globals.css     # Fondasi visual brand (#25B5A9) dan utilitas CSS
-│   │   ├── layout.jsx      # Root layout & DemoProvider
-│   │   ├── page.jsx        # [Layar 01] Landing Page
-│   │   ├── api/            # Route Handler Mock API (Fetch API UTS Poin 2.2)
-│   │   ├── (auth)/         # Halaman login, register, dan verifikasi 2FA
-│   │   ├── student/        # Halaman ruang belajar peserta (dashboard, CBT, hasil)
-│   │   ├── teacher/        # Halaman ruang pengajar (bank soal, penilaian esai)
-│   │   └── admin/          # Halaman admin (pengguna, paket tryout, voucher)
-│   │
-│   ├── components/         # Komponen bersama lintas fitur
-│   │   ├── ui/             # Primitif UI
-│   │   ├── DashboardShell.jsx # Sidebar navigasi, topbar, dan role-guard
-│   │   ├── DemoProvider.jsx # State sesi, persistensi storage, Toast global (useToast)
-│   │   └── Landing.jsx     # Komponen halaman beranda publik
-│   │
-│   ├── features/           # Tampilan dan logika per domain fitur
-│   │   ├── auth/           # Autentikasi, login, register, profil (PIC: Kaisar)
-│   │   ├── student/        # Fitur khusus siswa & dashboard (PIC: Kaisar)
-│   │   ├── cbt/            # Engine ujian, timer subtes, pembahasan (PIC: Fauzan)
-│   │   ├── payment/        # Transaksi dummy, voucher (PIC: Fityah)
-│   │   ├── questions/      # Bank soal, paket, impor CSV (PIC: Farrel & Hilmy)
-│   │   └── admin-management/ # Rekapitulasi pengguna & admin (PIC: Rayazka)
-│   │
-│   ├── data/
-│   │   └── mock.js         # Sumber data contoh frontend UTS
-│   │
-│   └── lib/                # Fungsi pendukung umum (formatter, helper)
+├── web/                        # Frontend Next.js 16 (App Router)
+│   ├── public/                 # Aset statis (logo, ikon, gambar ilustrasi)
+│   ├── src/
+│   │   ├── app/                # URL routing, halaman, dan layout
+│   │   │   ├── globals.css     # Fondasi visual brand (#25B5A9) dan utilitas CSS
+│   │   │   ├── layout.jsx      # Root layout & DemoProvider
+│   │   │   ├── page.jsx        # [Layar 01] Landing Page
+│   │   │   ├── api/            # Route Handler Mock API (transisi ke NestJS)
+│   │   │   ├── login/          # Halaman masuk
+│   │   │   ├── register/       # Halaman pendaftaran
+│   │   │   ├── verify-2fa/     # Halaman verifikasi 2FA
+│   │   │   ├── student/        # Halaman ruang belajar peserta (dashboard, CBT, hasil)
+│   │   │   ├── teacher/        # Halaman ruang pengajar (penilaian esai, member)
+│   │   │   └── admin/          # Halaman admin (pengguna, paket tryout, voucher)
+│   │   ├── components/         # Komponen bersama lintas fitur
+│   │   ├── features/           # Tampilan dan logika per domain fitur
+│   │   ├── data/mock.js        # Sumber data contoh frontend UTS
+│   │   └── lib/                # Fungsi pendukung umum & mock-api
+│   ├── tests/                  # Unit test native Node.js
+│   ├── Dockerfile
+│   ├── package.json
+│   └── jsconfig.json
 │
-├── tests/
-│   └── frontend-skeleton.test.mjs  # Unit test native Node.js
-├── package.json
-└── jsconfig.json
+└── api/                        # Backend NestJS 11 + Drizzle ORM + PostgreSQL (UAS)
+    ├── src/
+    │   ├── main.ts             # Bootstrap HTTP (/api prefix, CORS, ValidationPipe)
+    │   ├── database/           # Modul global Drizzle ORM & skema tabel PostgreSQL
+    │   └── modules/            # Modul domain per anggota (auth, users, tryouts, questions, cbt, payments, grading)
+    ├── drizzle.config.ts       # Konfigurasi Drizzle Kit
+    ├── Dockerfile
+    ├── package.json
+    └── README.md               # Panduan menjalankan & struktur modul backend
 ```
 
 ---
