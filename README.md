@@ -37,8 +37,8 @@ npm run build     # Kompilasi produksi Next.js
 
 ## 2. Batasan Scope: UTS vs UAS
 
-- **Fokus UTS (Sekarang)**: Murni **Frontend & UI/UX Interaktif**. Seluruh antarmuka dari 27 layar dapat dicoba secara visual menggunakan data contoh (`src/data/mock.js`) dan browser storage (`sessionStorage` / `localStorage`). Fitur pembayaran Midtrans dan 2FA dibuat dalam bentuk **simulasi interaktif / dummy** tanpa perlu backend aktif.
-- **Fokus UAS (Fase Berikutnya)**: Pembuatan API endpoint backend, integrasi database relasional PostgreSQL (Drizzle ORM), integrasi SDK Midtrans produksi sungguhan, dan pengiriman email OTP via SMTP.
+- **UTS — prototipe frontend:** 27 layar dirancang dengan data contoh (`web/src/data/mock.js`) dan penyimpanan browser. Pembayaran dan 2FA disimulasikan pada fase ini.
+- **UAS — integrasi backend:** fitur berpindah secara bertahap ke NestJS dan PostgreSQL melalui Drizzle ORM. Halaman CBT peserta sudah memanggil API dan tidak beralih ke data demo saat permintaan gagal. Integrasi Midtrans produksi dan OTP email termasuk dalam cakupan fase ini.
 
 ---
 
@@ -95,7 +95,7 @@ Status berdasarkan kode di `dev` (`8518582`). **Sudah** berarti ada API fitur, b
 | Anggota | NIM | Domain & Alokasi Layar | Status backend (BE) |
 |---|---|---|---|
 | **Kaisar Rayfa Al Baihaqqi** | 103022400110 | Layar 01–06, 15 (Landing, Login, Register + WhatsApp, 2FA, Onboarding, Dashboard, Profil) | **Sudah** — API registrasi dan login. Sesi terverifikasi dan 2FA belum tersedia. |
-| **Fauzan Zulfa Muhammad** | 103022400032 | Layar 07–08, 10–14 (Katalog, Detail Paket, Ruang CBT 5 Tipe Soal, Hasil, Pembahasan, Riwayat, Leaderboard) | **Sudah** — API percobaan CBT, timer, simpan jawaban, penilaian, riwayat, dan leaderboard. Mulai ujian masih memerlukan sesi terverifikasi dan sumber soal. |
+| **Fauzan Zulfa Muhammad** | 103022400032 | Layar 07–08, 10–14 (Katalog, Detail Paket, Ruang CBT 5 Tipe Soal, Hasil, Pembahasan, Riwayat, Leaderboard) | **Sudah** — backend ujian CBT dan integrasi halaman peserta Next.js sudah masuk `dev`. Lihat [kontribusi dan hasil verifikasi](#kontribusi-fauzan-ujian-cbt-peserta). |
 | **Fityah Bayoediansyah Harahap** | 103022400085 | Layar 09, 26, 27 (Checkout & Status Pembayaran, Manajemen Voucher Admin, Daftar Transaksi) | Layar 26 Selesai |
 | **Hilmy Rafi** | 103022400061 | Layar 16, 19–21 (Dashboard Pengajar, Penugasan & Koreksi Esai Manual, Hak Akses Member Pengajar) | **Sudah di `main`, belum di `dev`** — API penilaian esai dan akses member masuk lewat [PR #20](https://github.com/RukoPermata/titikterampil-lms/pull/20). Modul `grading` di `dev` baru menyediakan endpoint status. |
 | **Farrel Irham Adzkaar Susanto** | 103022400105 | Layar 17–18, 24–25 (Bank Soal, Form Editor Soal, Manajemen Paket Try Out, Impor CSV/Excel) | **Sudah** — API CRUD paket tryout. Modul `questions` baru menyediakan endpoint status; bank soal dan impor belum tersedia. |
@@ -103,6 +103,22 @@ Status berdasarkan kode di `dev` (`8518582`). **Sudah** berarti ada API fitur, b
 
 
 ---
+
+### Kontribusi Fauzan: Ujian CBT Peserta
+
+Pekerjaan pada branch `zva` mencakup **pelaksanaan ujian oleh peserta**, bukan CRUD paket oleh admin. [PR #18](https://github.com/RukoPermata/titikterampil-lms/pull/18) menambahkan backend CBT; [PR #19](https://github.com/RukoPermata/titikterampil-lms/pull/19) menghubungkan frontend Next.js. Keduanya sudah digabung ke `dev`.
+
+| Bagian | Implementasi |
+|---|---|
+| Percobaan dan timer | Tabel `cbt_attempts` menyimpan salinan soal, kunci, bobot, dan aturan waktu. Setiap peserta hanya dapat memiliki satu percobaan aktif per paket. Batas waktu paket atau subtes ditetapkan server dan tidak berubah saat halaman dimuat ulang. |
+| Jawaban dan hasil | Jawaban disimpan dengan nomor revisi agar perubahan lama tidak menimpa jawaban terbaru. Empat tipe soal objektif dinilai otomatis; esai menunggu pengajar. Riwayat memuat hasil dan pembahasan. Leaderboard memakai nilai final terbaik per peserta untuk paket dan jenjang yang sama. |
+| Halaman peserta | Katalog dan detail membaca API paket. Ruang ujian memakai API CBT untuk mulai atau lanjut, simpan otomatis, dan kumpulkan jawaban. Hasil, riwayat, dan leaderboard dibaca dari server. Jika revisi bertentangan (`409`), peserta dapat memuat jawaban terbaru. |
+
+**Verifikasi pada PR #18–19:** lint dan build backend serta frontend lulus; 42 tes frontend lulus. Alur katalog sampai hasil diuji di browser dengan respons API simulasi. Dengan NestJS asli, browser menampilkan pesan sesi belum terverifikasi saat menerima `401`.
+
+**Batas verifikasi:** alur ujian lengkap belum diuji dengan PostgreSQL nyata. Migrasi CBT telah disiapkan, tetapi tidak dijalankan dalam verifikasi tersebut. Untuk memulai ujian nyata, backend memerlukan sesi siswa terverifikasi dan sumber soal yang memeriksa hak akses paket.
+
+Rujukan kode: [modul dan kontrak API CBT](api/src/modules/cbt/README.md), [skema percobaan](api/src/database/schema/cbt-attempts.schema.ts), [migrasi SQL](api/drizzle/20261213122955_cbt_attempts/migration.sql), dan [integrasi frontend](web/src/features/cbt/).
 
 ## 5. Standar Kode & Disiplin Pengembangan
 1. **Warna Brand**: Wajib menggunakan token CSS `--brand: #25B5A9`, `--primary: #087F76`, dan `--accent-soft: #EAF8F5`.
