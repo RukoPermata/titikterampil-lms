@@ -90,14 +90,14 @@ titikterampil-lms/
 
 ## 4. Pembagian Tanggung Jawab Tim (27 Layar)
 
-| Anggota | NIM | Domain & Alokasi Layar |
-|---|---|---|
-| **Kaisar Rayfa Al Baihaqqi** | 103022400110 | Layar 01–06, 15 (Landing, Login, Register + WhatsApp, 2FA, Onboarding, Dashboard, Profil) |
-| **Fauzan Zulfa Muhammad** | 103022400032 | Layar 07–08, 10–14 (Katalog, Detail Paket, Ruang CBT 5 Tipe Soal, Hasil, Pembahasan, Riwayat, Leaderboard) |
-| **Fityah Bayoediansyah Harahap** | 103022400085 | Layar 09, 26, 27 (Checkout & Status Pembayaran, Manajemen Voucher Admin, Daftar Transaksi) |
-| **Hilmy Rafi** | 103022400061 | Layar 16, 19–21 (Dashboard Pengajar, Penugasan & Koreksi Esai Manual, Hak Akses Member Pengajar) |
-| **Farrel Irham Adzkaar Susanto** | 103022400105 | Layar 17–18, 24–25 (Bank Soal, Form Editor Soal, Manajemen Paket Try Out, Impor CSV/Excel) |
-| **Rayazka Aris** | 103022400096 | Layar 22–23 & Data Bersama (Dashboard Admin, Manajemen Pengguna & Member, Kontrak Data `mock.js`) |
+| Anggota | NIM | Domain & Alokasi Layar | Status |
+|---|---|---|---|
+| **Kaisar Rayfa Al Baihaqqi** | 103022400110 | Layar 01–06, 15 (Landing, Login, Register + WhatsApp, 2FA, Onboarding, Dashboard, Profil) | - |
+| **Fauzan Zulfa Muhammad** | 103022400032 | Layar 07–08, 10–14 (Katalog, Detail Paket, Ruang CBT 5 Tipe Soal, Hasil, Pembahasan, Riwayat, Leaderboard) | - |
+| **Fityah Bayoediansyah Harahap** | 103022400085 | Layar 09, 26, 27 (Checkout & Status Pembayaran, Manajemen Voucher Admin, Daftar Transaksi) | Layar 26 Selesai |
+| **Hilmy Rafi** | 103022400061 | Layar 16, 19–21 (Dashboard Pengajar, Penugasan & Koreksi Esai Manual, Hak Akses Member Pengajar) | - |
+| **Farrel Irham Adzkaar Susanto** | 103022400105 | Layar 17–18, 24–25 (Bank Soal, Form Editor Soal, Manajemen Paket Try Out, Impor CSV/Excel) | - |
+| **Rayazka Aris** | 103022400096 | Layar 22–23 & Data Bersama (Dashboard Admin, Manajemen Pengguna & Member, Kontrak Data `mock.js`) | - |
 
 
 ---
