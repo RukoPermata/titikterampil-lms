@@ -16,7 +16,7 @@
   "dependencies": {
     "dotenv": "^18.0.9",
     "drizzle-orm": "^1.0.0-rc.5",
-    "next": "16.4.2",
+    "next": "16.5.1",
     "pg": "^8.23.1",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -27,7 +27,7 @@
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-rc.5",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.5.1",
     "postcss": "^8.5.32",
     "tailwindcss": "^4"
   }
