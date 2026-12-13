@@ -1,7 +1,19 @@
 services:
   web:
-    build: .
+    build: ./web
     restart: always
+    depends_on:
+      - api
+      - postgres
+      - cache
+
+  api:
+    build: ./api
+    restart: always
+    environment:
+      - PORT=4000
+      - DATABASE_URL=postgresql://titikterampil:titikterampil@postgres:5432/titikterampil
+      - FRONTEND_URL=http://localhost:3000
     depends_on:
       - postgres
       - cache
