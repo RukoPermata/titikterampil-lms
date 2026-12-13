@@ -48,7 +48,6 @@ export function PackageCard({ item, accessLabel = '', href }) {
   const category = item.category || `FOKUS ${item.level ?? 'TRYOUT'}`;
   const description = item.description || fallbackDescription(item);
   const activePeriod = item.activePeriod || 'Permanen';
-  const questionCount = Number(item.questionCount) || 0;
   const priceLabel = formatPrice(item.price);
   const owned = Boolean(accessLabel);
   const openOnly = accessLabel === 'Gratis';
@@ -78,8 +77,8 @@ export function PackageCard({ item, accessLabel = '', href }) {
           <dd>{activePeriod}</dd>
         </div>
         <div className={styles.packageInfoRow}>
-          <dt><BookIcon size={14} /><span>Soal tersedia</span></dt>
-          <dd>{questionCount} soal</dd>
+          <dt><BookIcon size={14} /><span>Durasi ujian</span></dt>
+          <dd>{item.durationMinutes} menit</dd>
         </div>
       </dl>
 
@@ -108,7 +107,7 @@ export function PackageCard({ item, accessLabel = '', href }) {
             className={styles.packageBuy}
             href={href}
           >
-            {openOnly ? 'Buka paket' : 'Beli Paket'}
+            Lihat paket
             <ArrowRightIcon size={14} />
           </Link>
         )}

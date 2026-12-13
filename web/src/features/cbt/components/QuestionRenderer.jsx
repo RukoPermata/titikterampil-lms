@@ -47,7 +47,7 @@ export function QuestionRenderer({ question, value, onChange, disabled = false }
       <div className={styles.questionMeta}>
         <span className={styles.questionType}>{typeLabel}</span>
         <span className="muted">
-          Bobot {question.type === 'essay' ? `${question.maxScore ?? 0} poin` : question.weight ?? 1}
+          Bobot {question.type === 'essay' ? `${question.weight} poin` : question.weight ?? 1}
         </span>
       </div>
       <h2 className={styles.questionPrompt}>{question.prompt}</h2>
@@ -96,6 +96,7 @@ export function QuestionRenderer({ question, value, onChange, disabled = false }
         <div>
           <input
             className={styles.textAnswer}
+            maxLength={500}
             type="text"
             value={typeof value === 'string' ? value : ''}
             onChange={(event) => onChange(event.target.value)}
@@ -111,7 +112,7 @@ export function QuestionRenderer({ question, value, onChange, disabled = false }
 
       {question.type === 'essay' && (
         <div>
-          <textarea
+          <textarea maxLength={20000}
             className={styles.textAnswer}
             value={typeof value === 'string' ? value : ''}
             onChange={(event) => onChange(event.target.value)}
@@ -126,7 +127,7 @@ export function QuestionRenderer({ question, value, onChange, disabled = false }
       )}
 
       {!TYPE_LABELS[question.type] && (
-        <p className={styles.warningText}>Tipe soal tidak dikenali pada data demo.</p>
+        <p className={styles.warningText}>Tipe soal tidak dikenali.</p>
       )}
     </article>
   );

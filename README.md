@@ -90,14 +90,16 @@ titikterampil-lms/
 
 ## 4. Pembagian Tanggung Jawab Tim (27 Layar)
 
-| Anggota | NIM | Domain & Alokasi Layar |
-|---|---|---|
-| **Kaisar Rayfa Al Baihaqqi** | 103022400110 | Layar 01–06, 15 (Landing, Login, Register + WhatsApp, 2FA, Onboarding, Dashboard, Profil) |
-| **Fauzan Zulfa Muhammad** | 103022400032 | Layar 07–08, 10–14 (Katalog, Detail Paket, Ruang CBT 5 Tipe Soal, Hasil, Pembahasan, Riwayat, Leaderboard) |
-| **Fityah Bayoediansyah Harahap** | 103022400085 | Layar 09, 26, 27 (Checkout & Status Pembayaran, Manajemen Voucher Admin, Daftar Transaksi) |
-| **Hilmy Rafi** | 103022400061 | Layar 16, 19–21 (Dashboard Pengajar, Penugasan & Koreksi Esai Manual, Hak Akses Member Pengajar) |
-| **Farrel Irham Adzkaar Susanto** | 103022400105 | Layar 17–18, 24–25 (Bank Soal, Form Editor Soal, Manajemen Paket Try Out, Impor CSV/Excel) |
-| **Rayazka Aris** | 103022400096 | Layar 22–23 & Data Bersama (Dashboard Admin, Manajemen Pengguna & Member, Kontrak Data `mock.js`) |
+Status berdasarkan kode di `dev` (`8518582`). **Sudah** berarti ada API fitur, bukan berarti seluruh tanggung jawab selesai. Frontend, mock API, dan endpoint `status` saja tidak dihitung.
+
+| Anggota | NIM | Domain & Alokasi Layar | Status backend (BE) |
+|---|---|---|---|
+| **Kaisar Rayfa Al Baihaqqi** | 103022400110 | Layar 01–06, 15 (Landing, Login, Register + WhatsApp, 2FA, Onboarding, Dashboard, Profil) | **Sudah** — API registrasi dan login. Sesi terverifikasi dan 2FA belum tersedia. |
+| **Fauzan Zulfa Muhammad** | 103022400032 | Layar 07–08, 10–14 (Katalog, Detail Paket, Ruang CBT 5 Tipe Soal, Hasil, Pembahasan, Riwayat, Leaderboard) | **Sudah** — API percobaan CBT, timer, simpan jawaban, penilaian, riwayat, dan leaderboard. Mulai ujian masih memerlukan sesi terverifikasi dan sumber soal. |
+| **Fityah Bayoediansyah Harahap** | 103022400085 | Layar 09, 26, 27 (Checkout & Status Pembayaran, Manajemen Voucher Admin, Daftar Transaksi) | **Belum di `dev`** — modul `payments` baru menyediakan endpoint status; belum ada API pembayaran, voucher, atau transaksi. |
+| **Hilmy Rafi** | 103022400061 | Layar 16, 19–21 (Dashboard Pengajar, Penugasan & Koreksi Esai Manual, Hak Akses Member Pengajar) | **Sudah di `main`, belum di `dev`** — API penilaian esai dan akses member masuk lewat [PR #20](https://github.com/RukoPermata/titikterampil-lms/pull/20). Modul `grading` di `dev` baru menyediakan endpoint status. |
+| **Farrel Irham Adzkaar Susanto** | 103022400105 | Layar 17–18, 24–25 (Bank Soal, Form Editor Soal, Manajemen Paket Try Out, Impor CSV/Excel) | **Sudah** — API CRUD paket tryout. Modul `questions` baru menyediakan endpoint status; bank soal dan impor belum tersedia. |
+| **Rayazka Aris** | 103022400096 | Layar 22–23 & Data Bersama (Dashboard Admin, Manajemen Pengguna & Member, Kontrak Data `mock.js`) | **Belum di `dev`** — modul `users` baru menyediakan endpoint status; belum ada API admin untuk mengelola pengguna. |
 
 
 ---

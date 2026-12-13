@@ -3,7 +3,7 @@
  * @author Fauzan Zulfa Muhammad (103022400032)
  * Tanggung jawab: menyediakan gerbang konfirmasi sebelum attempt dimulai.
  */
-import { ExamInstructions } from '@/src/features/cbt/components/ExamInstructions';
+import { TryoutDetail } from '@/src/features/cbt/components/TryoutDetail';
 
 /**
  * Menampilkan petunjuk ujian untuk paket pada URL.
@@ -13,5 +13,5 @@ import { ExamInstructions } from '@/src/features/cbt/components/ExamInstructions
  */
 export default async function ExamInstructionsPage({ params }) {
   const { id } = await params;
-  return <ExamInstructions tryoutId={id} />;
+  return <TryoutDetail tryoutId={id} instructions />;
 }

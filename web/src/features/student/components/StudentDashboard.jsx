@@ -5,10 +5,11 @@
  */
 'use client';
 
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useDemo } from '@/src/components/DemoProvider';
-import { tryouts, leaderboards } from '@/src/data/mock';
+import { visiblePackages } from '@/src/features/cbt/api';
+import { PackageLeaderboard } from '@/src/features/cbt/components/LeaderboardBoard';
+import { LoadStatus, useRemote } from '@/src/features/cbt/components/RemoteData';
 
 /**
  * Komponen utama dashboard siswa yang menyajikan ikhtisar tryout CBT dan papan peringkat.
@@ -22,61 +23,8 @@ export function StudentDashboard() {
   const studentLevel = user?.level || 'SMA';
   const studentGrade = user?.grade || (studentLevel === 'Umum' ? 'Umum' : 12);
   const isMember = Boolean(user?.isMember);
-  // 2. State data dinamis dengan integrasi Fetch API (Kriteria UTS Poin 2.2 & 2.3.f)
-  const [dynamicTryouts, setDynamicTryouts] = useState(() => (
-    isMember ? tryouts : tryouts.filter((t) => t.level === studentLevel)
-  ));
-  const [dynamicLeaderboard, setDynamicLeaderboard] = useState(() => (
-    leaderboards[studentLevel] || leaderboards.SMA || []
-  ));
-  const [isLoading, setIsLoading] = useState(false);
-  const [fetchError, setFetchError] = useState('');
-
-  useEffect(() => {
-    let active = true;
-    async function loadData() {
-      setIsLoading(true);
-      setFetchError('');
-      try {
-        const [resTryout, resLeaderboard] = await Promise.all([
-          fetch(`/api/tryouts?level=${isMember ? '' : studentLevel}`),
-          fetch(`/api/leaderboard?level=${studentLevel}`),
-        ]);
-
-        if (!resTryout.ok || !resLeaderboard.ok) {
-          throw new Error('Gagal memuat dari API.');
-        }
-
-        const tryoutJson = await resTryout.json();
-        const leaderboardJson = await resLeaderboard.json();
-
-        if (active) {
-          if (Array.isArray(tryoutJson.data)) {
-            setDynamicTryouts(tryoutJson.data);
-          }
-          if (Array.isArray(leaderboardJson.data)) {
-            setDynamicLeaderboard(leaderboardJson.data);
-          }
-        }
-      } catch {
-        if (active) {
-          setFetchError('Koneksi API offline. Menggunakan data lokal.');
-        }
-      } finally {
-        if (active) {
-          setIsLoading(false);
-        }
-      }
-    }
-
-    loadData();
-    return () => {
-      active = false;
-    };
-  }, [studentLevel, isMember]);
-
-  const displayTryouts = dynamicTryouts;
-  const currentLeaderboard = dynamicLeaderboard;
+  const resource = useRemote('/tryouts');
+  const displayTryouts = visiblePackages(resource.data ?? [], user);
   return (
     <section className="page-content">
       {/* 1. Header Ringkasan Siswa */}
@@ -91,16 +39,6 @@ export function StudentDashboard() {
             <p className="muted" style={{ fontSize: '13px', margin: '4px 0 0' }}>
               Target Utama: <strong style={{ color: 'var(--primary)' }}>{user.studyTargets[0]}</strong>
             </p>
-          )}
-          {isLoading && (
-            <small className="muted" style={{ display: 'block', marginTop: '6px' }}>
-              Memperbarui data tryout via API...
-            </small>
-          )}
-          {fetchError && (
-            <small style={{ color: '#b42318', display: 'block', marginTop: '6px' }}>
-              {fetchError}
-            </small>
           )}
         </div>
         <div className="dashboard-badge-box">
@@ -197,7 +135,7 @@ export function StudentDashboard() {
           </Link>
         </div>
 
-        {displayTryouts.length === 0 ? (
+        {!resource.data ? <LoadStatus resource={resource} /> : displayTryouts.length === 0 ? (
           <div className="panel dashboard-empty">
             <p>Tidak ada paket tryout yang aktif untuk jenjang {studentLevel}.</p>
           </div>
@@ -227,41 +165,14 @@ export function StudentDashboard() {
         <div className="dashboard-section-head">
           <div>
             <h2>Papan Peringkat ({studentLevel})</h2>
-            <p className="muted">5 besar skor tryout terbaik peserta jenjang {studentLevel}.</p>
+            <p className="muted">Lima nilai final terbaik per paket untuk jenjang {studentLevel}.</p>
           </div>
           <Link href="/student/leaderboard" className="button secondary">
             Lihat Peringkat Penuh
           </Link>
         </div>
 
-        <div className="leaderboard-panel">
-          <div style={{ overflowX: 'auto' }}>
-            <table className="leaderboard-table">
-              <thead>
-                <tr>
-                  <th style={{ width: '60px' }}>Rank</th>
-                  <th>Nama Peserta</th>
-                  <th>Asal Sekolah / Kategori</th>
-                  <th style={{ textAlign: 'right' }}>Skor Terbaik</th>
-                </tr>
-              </thead>
-              <tbody>
-                {currentLeaderboard.slice(0, 5).map((entry) => (
-                  <tr key={entry.rank}>
-                    <td className="leaderboard-rank">
-                      <span className="leaderboard-rank-top">{entry.rank}</span>
-                    </td>
-                    <td>
-                      <strong>{entry.name}</strong>
-                    </td>
-                    <td className="muted">{entry.school}</td>
-                    <td className="leaderboard-score">{entry.score}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        {resource.data && <PackageLeaderboard packages={displayTryouts} limit={5} />}
       </div>
     </section>
   );
