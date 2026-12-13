@@ -2,11 +2,28 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { fetchEssaySubmissions } from "@/src/features/grading/api";
 import { getSubmissions_103022400061 } from "@/src/features/questions/actions";
 
 export default function GradingListPage_103022400061() {
-  const [submissions] = useState(() => getSubmissions_103022400061());
+  const [submissions, setSubmissions] = useState(() => getSubmissions_103022400061());
   const router = useRouter();
+
+  useEffect(() => {
+    let active = true;
+    fetchEssaySubmissions()
+      .then((rows) => {
+        if (active && Array.isArray(rows) && rows.length > 0) {
+          setSubmissions(rows);
+        }
+      })
+      .catch(() => {
+        // Tetap tampilkan data lokal jika server API belum berjalan.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-6">
@@ -38,7 +55,7 @@ export default function GradingListPage_103022400061() {
               submissions.map((sub) => (
                 <tr key={sub.id} className="hover:bg-gray-50 transition-colors">
                   <td className="py-4 px-6 font-medium text-gray-800">{sub.studentName}</td>
-                  <td className="py-4 px-6 text-gray-600">{sub.assignmentTitle || sub.tryoutTitle || "-"}</td>
+                  <td className="py-4 px-6 text-gray-600">{sub.packageName || sub.assignmentTitle || sub.tryoutTitle || "-"}</td>
                   <td className="py-4 px-6 text-gray-600">{sub.submittedAt || "-"}</td>
                   <td className="py-4 px-6 font-bold text-[#087F76]">
                     {sub.score !== null && sub.score !== undefined ? sub.score : "-"}
