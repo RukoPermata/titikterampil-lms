@@ -1,6 +1,6 @@
 # API percobaan CBT (zva)
 
-Prefix: `/api/cbt`. Jalankan `npm run db:migrate` dari `api/` untuk menambah tabel `cbt_attempts`. Migrasi CBT tidak mengubah tabel akun/paket. UI demo belum menggunakan endpoint ini.
+Prefix: `/api/cbt`. Jalankan `npm run db:migrate` dari `api/` untuk menambah tabel `cbt_attempts`. Migrasi CBT tidak mengubah tabel akun/paket. Halaman ujian, riwayat dan leaderboard Next.js menggunakan endpoint ini dengan cookie sesi (`credentials: 'include'`). Atur `NEXT_PUBLIC_API_URL` ke alamat NestJS yang dapat dijangkau browser (default `http://localhost:4000`) dan `FRONTEND_URL` ke origin web. Halaman tidak memakai data demo saat permintaan gagal.
 
 | Metode dan path | Hasil |
 | --- | --- |
