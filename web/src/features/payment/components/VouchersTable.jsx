@@ -37,7 +37,7 @@ export function VouchersTable({
       return 'Semua Paket (All)';
     }
     if (applicablePackages.length === 1) {
-      const match = tryouts.find((t) => t.id === applicablePackages[0]);
+      const match = tryouts.find((t) => String(t.id) === String(applicablePackages[0]));
       return match ? match.title : applicablePackages[0];
     }
     return `${applicablePackages.length} Paket Spesifik`;
@@ -47,7 +47,7 @@ export function VouchersTable({
     return (
       <div className={styles.emptyState}>
         <p className={styles.emptyStateTitle}>Memuat data voucher...</p>
-        <p>Mengambil data dari server demo.</p>
+        <p>Mengambil data voucher dari server.</p>
       </div>
     );
   }
@@ -135,6 +135,16 @@ export function VouchersTable({
                   </td>
                   <td style={{ textAlign: 'right' }}>
                     <div style={{ display: 'inline-flex', gap: '6px' }}>
+                      {onEdit && (
+                        <button
+                          type="button"
+                          className={`${styles.btn} ${styles.btnSecondary} ${styles.btnSm}`}
+                          title="Ubah detail voucher"
+                          onClick={() => onEdit(item)}
+                        >
+                          Ubah
+                        </button>
+                      )}
                       <button
                         type="button"
                         className={`${styles.btn} ${styles.btnSecondary} ${styles.btnSm}`}

@@ -33,7 +33,10 @@ export function VoucherForm({
     quota: initialData?.quota ? String(initialData.quota) : '50',
     validUntil: initialData?.validUntil || '',
     scopeType: initialData?.applicablePackages?.includes('all') ? 'all' : 'custom',
-    selectedPackages: initialData?.applicablePackages?.filter((p) => p !== 'all') || [],
+    selectedPackages:
+      initialData?.applicablePackages
+        ?.filter((p) => p !== 'all')
+        .map((p) => String(p)) || [],
     status: initialData?.status || 'Aktif',
   });
 
@@ -251,8 +254,8 @@ export function VoucherForm({
                     >
                       <input
                         type="checkbox"
-                        checked={formData.selectedPackages.includes(tryout.id)}
-                        onChange={() => handleTogglePackage(tryout.id)}
+                        checked={formData.selectedPackages.includes(String(tryout.id))}
+                        onChange={() => handleTogglePackage(String(tryout.id))}
                         disabled={isSaving}
                       />
                       <span>

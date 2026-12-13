@@ -180,7 +180,7 @@ export function VouchersManagement() {
         <div className={styles.metricCard}>
           <div className={styles.metricLabel}>Total Kode Voucher</div>
           <div className={styles.metricValue}>{totalVouchers}</div>
-          <div className={styles.metricDesc}>Terdaftar di sistem demo</div>
+          <div className={styles.metricDesc}>Terdaftar di sistem</div>
         </div>
         <div className={styles.metricCard}>
           <div className={styles.metricLabel}>Voucher Aktif</div>

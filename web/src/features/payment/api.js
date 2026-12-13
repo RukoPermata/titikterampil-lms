@@ -51,6 +51,59 @@ export function transactionsQuery(filters = {}) {
  * @returns {Object} Kumpulan metode API voucher dan transaksi.
  */
 export function createPaymentApi(fetcher = (...args) => fetch(...args)) {
+  const origin = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+  const nestBase = origin.endsWith('/api') ? origin : `${origin}/api`;
+
+  /**
+   * Pembungkus fetch ke backend NestJS untuk endpoint voucher & tryout.
+   * @param {string} path - Path endpoint NestJS (diawali /).
+   * @param {Object} [options={}] - Opsi fetch (method, body, signal).
+   * @returns {Promise<any>} Data hasil parse respons JSON.
+   */
+  async function nestRequest(path, options = {}) {
+    const method = options.method || 'GET';
+    let response;
+    try {
+      response = await fetcher(`${nestBase}${path}`, {
+        method,
+        signal: options.signal,
+        credentials: 'include',
+        cache: 'no-store',
+        ...(options.body === undefined
+          ? {}
+          : {
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(options.body),
+            }),
+      });
+    } catch (error) {
+      if (error.name === 'AbortError') throw error;
+      throw new PaymentApiError(
+        method === 'GET'
+          ? 'Gagal terhubung ke server API. Periksa koneksi internet Anda.'
+          : 'Gagal mengirim permintaan ke server API. Silakan coba kembali.'
+      );
+    }
+
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new PaymentApiError('Respons server tidak dapat dibaca.', response.status);
+    }
+
+    if (!response.ok) {
+      const message = Array.isArray(result?.message)
+        ? String(result.message[0])
+        : typeof result?.message === 'string'
+          ? result.message
+          : 'Terjadi kesalahan pada server saat memproses data.';
+      throw new PaymentApiError(message, response.status);
+    }
+
+    return result?.status === 'success' && 'data' in result ? result.data : result;
+  }
+
   /**
    * Pembungkus fetch dengan penanganan kesalahan terpadu.
    * @param {string} path - URL endpoint lokal.
@@ -100,18 +153,18 @@ export function createPaymentApi(fetcher = (...args) => fetch(...args)) {
   }
 
   return {
-    // Voucher endpoints
+    // Voucher endpoints (NestJS API)
     vouchers: (query = '', signal) =>
-      request(`/api/vouchers${query ? `?${query}` : ''}`, { signal }),
+      nestRequest(`/vouchers${query ? `?${query}` : ''}`, { signal }),
     voucher: (id, signal) =>
-      request(`/api/vouchers/${encodeURIComponent(id)}`, { signal }),
+      nestRequest(`/vouchers/${encodeURIComponent(id)}`, { signal }),
     saveVoucher: (body, id = null) =>
-      request(`/api/vouchers${id ? `/${encodeURIComponent(id)}` : ''}`, {
+      nestRequest(`/vouchers${id ? `/${encodeURIComponent(id)}` : ''}`, {
         method: id ? 'PATCH' : 'POST',
         body,
       }),
     deleteVoucher: (id) =>
-      request(`/api/vouchers/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+      nestRequest(`/vouchers/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
     // Transaction endpoints
     transactions: (query = '', signal) =>
@@ -125,7 +178,7 @@ export function createPaymentApi(fetcher = (...args) => fetch(...args)) {
       }),
 
     // Data pendukung
-    tryouts: (signal) => request('/api/tryouts', { signal }),
+    tryouts: (signal) => nestRequest('/tryouts', { signal }),
     adminSummary: (signal) => request('/api/admin/summary', { signal }),
   };
 }
