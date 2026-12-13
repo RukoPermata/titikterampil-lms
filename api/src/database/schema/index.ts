@@ -2,3 +2,4 @@ export * from './users.schema';
 export * from './student-profiles.schema';
 export * from './tryouts.schema';
 export * from './tryout-subtests.schema';
+export * from './cbt-attempts.schema';
