@@ -5,11 +5,11 @@
  * @author Fauzan Zulfa Muhammad (103022400032)
  * Tanggung jawab: menampilkan paket sesuai jenjang, filter katalog, dan status akses.
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDemo } from '@/src/components/DemoProvider';
-import { tryouts as fallbackTryouts } from '@/src/data/mock';
+import { LoadStatus, useRemote } from './RemoteData';
+import { visiblePackages as publishedFor } from '../api';
 import { filterTryouts } from '../actions';
-import { getUnlockedTryoutIds } from '../attempt-store';
 import { PackageCard } from './PackageCard';
 import styles from '../cbt.module.css';
 
@@ -23,41 +23,12 @@ export function TryoutCatalog() {
   const { user } = useDemo();
   const isMember = Boolean(user?.isMember);
   const studentLevel = user?.level || 'SMA';
-  // Paket yang dibuka lewat voucher dibaca langsung dari storage agar selalu segar.
-  const unlockedIds = user?.id ? getUnlockedTryoutIds(user.id) : [];
-
-  // 1. Siapkan data awal dari fixture agar halaman langsung memiliki isi.
-  const [packages, setPackages] = useState(fallbackTryouts);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const resource = useRemote('/tryouts');
+  const packages = useMemo(() => publishedFor(resource.data ?? [], user), [resource.data, user]);
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('');
   const [level, setLevel] = useState(isMember ? '' : studentLevel);
   const [grade, setGrade] = useState('');
-
-  // 2. Ambil data terbaru dari mock API dan pertahankan data contoh saat offline.
-  useEffect(() => {
-    let active = true;
-    async function loadPackages() {
-      setLoading(true);
-      setError('');
-      try {
-        const response = await fetch('/api/tryouts', { cache: 'no-store' });
-        if (!response.ok) throw new Error('Gagal memuat katalog.');
-        const payload = await response.json();
-        if (!active) return;
-        if (Array.isArray(payload.data)) setPackages(payload.data);
-      } catch {
-        if (active) setError('Koneksi API tidak tersedia. Menampilkan data contoh.');
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
-    loadPackages();
-    return () => {
-      active = false;
-    };
-  }, []);
 
   // 3. Turunkan pilihan filter dari data yang tersedia.
   const subjects = useMemo(
@@ -106,7 +77,7 @@ export function TryoutCatalog() {
   }
 
   const hasFilter = Boolean(query || subject || grade || (isMember && level));
-  const unlockedSet = new Set(unlockedIds);
+  if (!resource.data) return <section className="page-content"><h1>Katalog tryout</h1><LoadStatus resource={resource} /></section>;
 
   /**
    * Menentukan label akses yang ditampilkan pada kartu paket.
@@ -116,7 +87,6 @@ export function TryoutCatalog() {
   function accessLabelFor(item) {
     if (item.isFree) return 'Gratis';
     if (isMember) return 'Akses Member';
-    if (unlockedSet.has(item.id)) return 'Voucher aktif';
     return '';
   }
 
@@ -136,7 +106,6 @@ export function TryoutCatalog() {
         </span>
       </header>
 
-      {error && <p className={styles.warningText} role="status">{error}</p>}
 
       <div className={styles.filterPanel}>
         <label className={styles.filterField}>
@@ -186,7 +155,7 @@ export function TryoutCatalog() {
 
       <div className={styles.resultRow}>
         <p className={styles.resultCount}>
-          {visiblePackages.length} paket tersedia{loading ? ' · memuat data terbaru…' : ''}
+          {visiblePackages.length} paket tersedia
         </p>
         {hasFilter && (
           <button type="button" className="secondary" onClick={resetFilters}>

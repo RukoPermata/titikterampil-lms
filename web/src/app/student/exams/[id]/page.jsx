@@ -3,6 +3,7 @@
  * @author Fauzan Zulfa Muhammad (103022400032)
  * Tanggung jawab: menyiapkan route ruang ujian dengan timer dan autosave.
  */
+import { TryoutDetail } from '@/src/features/cbt/components/TryoutDetail';
 import { ExamRoom } from '@/src/features/cbt/components/ExamRoom';
 
 /**
@@ -11,7 +12,8 @@ import { ExamRoom } from '@/src/features/cbt/components/ExamRoom';
  * @param {Promise<{id: string}>} props.params - ID paket pada URL.
  * @returns {Promise<React.ReactElement>} Ruang ujian CBT.
  */
-export default async function ExamPage({ params }) {
+export default async function ExamPage({ params, searchParams }) {
   const { id } = await params;
-  return <ExamRoom tryoutId={id} />;
+  const { attempt } = await searchParams;
+  return typeof attempt === 'string' ? <ExamRoom tryoutId={id} attemptId={attempt} /> : <TryoutDetail tryoutId={id} instructions />;
 }
