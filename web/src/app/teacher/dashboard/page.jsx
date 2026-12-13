@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useDemo } from "@/src/components/DemoProvider";
 import { classes, assignments } from "@/src/data/mock";
+import { fetchTeacherStats } from "@/src/features/grading/api";
 import { getTeacherStats_103022400061 } from "@/src/features/questions/actions";
 
 export default function TeacherDashboardPage_103022400061() {
@@ -12,7 +13,25 @@ export default function TeacherDashboardPage_103022400061() {
   const teacherName = user?.name || "Pengajar";
   const teacherEmail = user?.email || "guru@titikterampil.id";
 
-  const [stats] = useState(() => getTeacherStats_103022400061());
+  const [stats, setStats] = useState(() => getTeacherStats_103022400061());
+
+  useEffect(() => {
+    let active = true;
+    fetchTeacherStats()
+      .then((remote) => {
+        if (!active) return;
+        setStats((prev) => ({
+          ...prev,
+          essaysWaiting: remote.essaysWaiting ?? prev.essaysWaiting,
+        }));
+      })
+      .catch(() => {
+        // Gunakan data lokal sementara jika server API belum aktif.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <section className="page-content">

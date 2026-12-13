@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
+import { fetchEssaySubmissionById, submitEssayGrade } from "@/src/features/grading/api";
 import { getSubmissionById_103022400061, saveEssayGrade_103022400061 } from "@/src/features/questions/actions";
 
 export default function GradingDetailPage_103022400061() {
@@ -9,7 +10,7 @@ export default function GradingDetailPage_103022400061() {
   const router = useRouter();
   const id = params?.id;
 
-  const [submission] = useState(() => (id ? getSubmissionById_103022400061(id) : null));
+  const [submission, setSubmission] = useState(() => (id ? getSubmissionById_103022400061(id) : null));
   const [score, setScore_103022400061] = useState(() => {
     const data = id ? getSubmissionById_103022400061(id) : null;
     return data && data.score !== null && data.score !== undefined ? data.score : "";
@@ -18,12 +19,46 @@ export default function GradingDetailPage_103022400061() {
     const data = id ? getSubmissionById_103022400061(id) : null;
     return data?.feedback || "";
   });
+  const [errorMsg, setErrorMsg] = useState("");
+  const [saving, setSaving] = useState(false);
 
-  function handleSubmit_103022400061(e) {
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    fetchEssaySubmissionById(String(id))
+      .then((remote) => {
+        if (!active || !remote) return;
+        setSubmission(remote);
+        setScore_103022400061(remote.score !== null && remote.score !== undefined ? remote.score : "");
+        setFeedback_103022400061(remote.feedback || "");
+      })
+      .catch(() => {
+        // Gunakan data lokal jika API belum tersedia atau ID hanya ada di localStorage.
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  async function handleSubmit_103022400061(e) {
     e.preventDefault();
     if (score === "") return;
-    saveEssayGrade_103022400061(id, score, feedback);
-    router.push("/teacher/grading");
+    setErrorMsg("");
+    setSaving(true);
+    try {
+      await submitEssayGrade(String(id), Number(score), feedback);
+      router.push("/teacher/grading");
+    } catch (err) {
+      const msg = err?.message || "";
+      if (msg.includes("Tidak dapat terhubung ke server API")) {
+        saveEssayGrade_103022400061(id, score, feedback);
+        router.push("/teacher/grading");
+      } else {
+        setErrorMsg(msg || "Gagal menyimpan nilai.");
+      }
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (!submission) {
@@ -49,7 +84,7 @@ export default function GradingDetailPage_103022400061() {
         <div>
           <h1 className="text-2xl font-bold text-[#087F76]">Form Penilaian Esai Peserta</h1>
           <p className="text-gray-600 mt-1">
-            {submission.studentName} &middot; {submission.assignmentTitle || "Penugasan Esai"}
+            {submission.studentName} &middot; {submission.packageName || submission.assignmentTitle || "Penugasan Esai"}
           </p>
         </div>
         <button
@@ -64,7 +99,7 @@ export default function GradingDetailPage_103022400061() {
         <div className="bg-white p-6 rounded-lg shadow-sm border border-gray-200 space-y-4">
           <h2 className="text-lg font-bold text-gray-800 border-b pb-2">Jawaban Esai Peserta</h2>
           <div className="bg-gray-50 p-4 rounded text-gray-700 text-sm leading-relaxed whitespace-pre-wrap min-h-[180px]">
-            {submission.answerText || "Tidak ada teks jawaban."}
+            {submission.essayAnswer || submission.answerText || "Tidak ada teks jawaban."}
           </div>
           <div className="pt-4 border-t">
             <h3 className="text-sm font-bold text-gray-800 mb-2">Rubrik Penilaian:</h3>
@@ -80,11 +115,13 @@ export default function GradingDetailPage_103022400061() {
           <h2 className="text-lg font-bold text-[#087F76] mb-4">Form Input Nilai & Evaluasi</h2>
           <form onSubmit={handleSubmit_103022400061} className="space-y-5">
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-2">Nilai Angka (0 - 100)</label>
+              <label className="block text-sm font-bold text-gray-700 mb-2">
+                Nilai Angka (0 - {submission.maxScore ?? 100})
+              </label>
               <input
                 type="number"
                 min="0"
-                max="100"
+                max={submission.maxScore ?? 100}
                 value={score}
                 onChange={(e) => setScore_103022400061(e.target.value)}
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 text-gray-800 focus:ring-2 focus:ring-[#25B5A9] focus:outline-none"
@@ -101,12 +138,16 @@ export default function GradingDetailPage_103022400061() {
                 placeholder="Tuliskan umpan balik untuk peserta..."
               />
             </div>
+            {errorMsg ? (
+              <p className="text-sm text-red-600 font-medium">{errorMsg}</p>
+            ) : null}
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="flex-1 bg-[#25B5A9] hover:bg-[#087F76] text-white font-bold py-3 px-4 rounded-lg transition-colors"
+                disabled={saving}
+                className="flex-1 bg-[#25B5A9] hover:bg-[#087F76] text-white font-bold py-3 px-4 rounded-lg transition-colors disabled:opacity-60"
               >
-                Simpan Nilai Final
+                {saving ? "Menyimpan..." : "Simpan Nilai Final"}
               </button>
               <button
                 type="button"
