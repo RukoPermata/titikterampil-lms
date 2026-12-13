@@ -10,7 +10,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
-import { validateRegistration, saveRegisteredUser } from '../actions';
+import { validateRegistration } from '../actions';
+import { mapAuthSessionUser, registerAccount } from '../api';
 
 const GRADE_OPTIONS = {
   SD: [4, 5, 6],
@@ -220,7 +221,7 @@ export function RegisterForm() {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
       e.stopPropagation();
@@ -268,25 +269,26 @@ export function RegisterForm() {
     }
 
     setIsLoading(true);
+    try {
+      const result = await registerAccount({
+        fullname: validation.candidate.name,
+        email: validation.candidate.email,
+        whatsapp: validation.candidate.whatsapp,
+        password,
+        level: validation.candidate.level,
+        grade: String(validation.candidate.grade),
+      });
 
-    // Buat profil pengguna baru di sesi frontend dan simpan ke penyimpanan lokal
-    const newUser = {
-      id: `student-${Date.now()}`,
-      name: validation.candidate.name,
-      email: validation.candidate.email,
-      whatsapp: validation.candidate.whatsapp,
-      password,
-      role: 'student',
-      level: validation.candidate.level,
-      grade: validation.candidate.grade,
-    };
-
-    saveRegisteredUser(newUser);
-    signIn(newUser);
-    if (typeof showToast === 'function') {
-      showToast('Pendaftaran akun siswa berhasil.', 'success');
+      const sessionUser = mapAuthSessionUser(result.data);
+      signIn(sessionUser);
+      if (typeof showToast === 'function') {
+        showToast(result.message || 'Pendaftaran akun siswa berhasil.', 'success');
+      }
+      router.push('/student/onboarding');
+    } catch (err) {
+      setErrorMessage(err?.message || 'Pendaftaran gagal. Silakan coba lagi.');
+      setIsLoading(false);
     }
-    router.push('/student/onboarding');
   }
   return (
     <main id="main" className="auth-page">

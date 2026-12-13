@@ -8,5 +8,9 @@
 // 1. Gunakan konfigurasi bawaan yang cukup untuk skeleton frontend.
 // 2. TODO: Tambahkan konfigurasi aset/hosting hanya setelah kebutuhan ditetapkan.
 // 3. Hindari mengaktifkan fitur eksperimental tanpa skenario verifikasi.
-const nextConfig = {};
+const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
+};
 export default nextConfig;

@@ -1,12 +1,36 @@
-import { pgTable, serial, varchar } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core';
 
-/**
- * Skema awal tabel pengguna Titik Terampil.
- * Kembangkan kolom tambahan (email, passwordHash, role, level, grade, isMember, timestamps)
- * saat implementasi penuh modul auth & users.
- */
+// Pilihan peran yang diizinkan di database
+export const userRoleEnum = pgEnum('user_role', [
+  'student',
+  'teacher',
+  'admin',
+]);
+
+// Tabel utama akun pengguna (siswa, pengajar, admin)
 export const usersTable = pgTable('users', {
-  id: serial('id').primaryKey(),
-  whatsapp_id: varchar('whatsapp_id', { length: 50 }).notNull(),
+  id: uuid('id').defaultRandom().primaryKey(),
   fullname: varchar('fullname', { length: 255 }).notNull(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  whatsapp: varchar('whatsapp', { length: 20 }).notNull(),
+  role: userRoleEnum('role').notNull().default('student'),
+  isMember: boolean('is_member').notNull().default(false),
+  createdAt: timestamp('created_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow(),
 });
+
+export type User = typeof usersTable.$inferSelect;
+export type NewUser = typeof usersTable.$inferInsert;

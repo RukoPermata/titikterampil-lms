@@ -14,7 +14,16 @@ export type DrizzleDB = NodePgDatabase;
       inject: [ConfigService],
       useFactory: (configService: ConfigService): Pool => {
         const connectionString = configService.get<string>('DATABASE_URL');
-        return new Pool({ connectionString });
+        const isLocal =
+          !connectionString ||
+          connectionString.includes('localhost') ||
+          connectionString.includes('127.0.0.1') ||
+          connectionString.includes('@postgres');
+
+        return new Pool({
+          connectionString,
+          ssl: isLocal ? false : { rejectUnauthorized: false },
+        });
       },
     },
     {
