@@ -43,6 +43,44 @@ test('kegagalan jaringan mutasi tidak diklaim gagal tersimpan dan AbortError tet
   await assert.rejects(aborted.users(''), (error) => error.name === 'AbortError');
 });
 
+const ringkasan = {
+  totalUsers: 10, totalStudents: 6, totalTeachers: 3, totalAdmins: 1, activeMembers: 4,
+  totalPackages: 5, publishedPackages: 3, unclassifiedPackages: 0,
+  estimatedRevenue: 250000, pendingTransactions: 2, pendingEssays: 1,
+};
+
+test('ringkasan admin dibaca dari backend NestJS sebelum mock API', async () => {
+  const seen = [];
+  const api = createAdminApi(async (path, options) => {
+    seen.push(path);
+    return Response.json({ status: 'success', data: ringkasan });
+  });
+  assert.deepEqual(await api.summary(), ringkasan);
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /\/api\/admin\/summary$/);
+});
+
+test('ringkasan admin memakai mock API saat backend NestJS tidak tersedia', async () => {
+  const seen = [];
+  const api = createAdminApi(async (path) => {
+    seen.push(path);
+    if (path.startsWith('http')) throw new TypeError('offline');
+    return Response.json({ status: 'success', data: ringkasan });
+  });
+  assert.deepEqual(await api.summary(), ringkasan);
+  assert.equal(seen[1], '/api/admin/summary');
+});
+
+test('ringkasan admin menolak angka tidak valid dari fallback mock API', async () => {
+  const api = createAdminApi(async () => Response.json({ status: 'success', data: { totalUsers: -1 } }));
+  await assert.rejects(api.summary(), /Bentuk data/);
+});
+
+test('pembatalan permintaan ringkasan tidak jatuh ke fallback mock API', async () => {
+  const api = createAdminApi(async () => { throw new DOMException('dibatalkan', 'AbortError'); });
+  await assert.rejects(api.summary(), (error) => error.name === 'AbortError');
+});
+
 test('client memeriksa respons akademik dan menolak ringkasan angka tidak valid', async () => {
   const academic = createAdminApi(async () => Response.json({ status: 'success', data: [{ level: 'SD', grades: [4, 5, 6] }] }));
   assert.equal((await academic.academics())[0].level, 'SD');

@@ -3,7 +3,7 @@ import { AdminDashboard } from '@/src/features/admin-management/components/Admin
 
 export const metadata = { title: 'Dashboard admin' };
 
-/** @returns {React.ReactElement} Dashboard yang membaca statistik mock API. */
+/** @returns {React.ReactElement} Dashboard yang membaca ringkasan dari server API. */
 export default function AdminDashboardPage() {
   return <AdminDashboard />;
 }

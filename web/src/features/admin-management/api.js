@@ -1,4 +1,9 @@
 /** Modul: Kontrak fetch untuk manajemen pengguna dan dashboard admin. */
+const SUMMARY_KEYS = ['totalUsers', 'totalStudents', 'totalTeachers', 'totalAdmins', 'activeMembers', 'totalPackages',
+  'publishedPackages', 'unclassifiedPackages', 'estimatedRevenue', 'pendingTransactions', 'pendingEssays'];
+
+const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+
 export class AdminApiError extends Error {
   /**
    * Membuat error yang menyimpan status HTTP dan kepastian hasil mutasi.
@@ -89,11 +94,49 @@ export function createAdminApi(fetcher = (...args) => fetch(...args)) {
       { method: 'PATCH', body: { isMember } }, isUser),
     remove: (id) => request(`/api/users/${encodeURIComponent(id)}`, { method: 'DELETE' },
       (data) => data?.id === id),
-    summary: (signal) => request('/api/admin/summary', { signal }, (data) => data &&
-      ['totalUsers', 'totalStudents', 'totalTeachers', 'totalAdmins', 'activeMembers', 'totalPackages',
-        'publishedPackages', 'unclassifiedPackages', 'estimatedRevenue', 'pendingTransactions', 'pendingEssays']
-        .every((key) => typeof data[key] === 'number' && Number.isFinite(data[key]) && data[key] >= 0)),
+    summary: (signal) => fetchAdminSummary(fetcher, signal),
   };
+}
+
+/**
+ * Memeriksa bentuk ringkasan eksekutif sebelum ditampilkan pada dashboard.
+ * @param {unknown} data - Payload data dari server.
+ * @returns {boolean} True jika seluruh angka wajib tersedia dan valid.
+ */
+function isSummary(data) {
+  return Boolean(data && SUMMARY_KEYS.every((key) =>
+    typeof data[key] === 'number' && Number.isFinite(data[key]) && data[key] >= 0));
+}
+
+/**
+ * Membaca ringkasan admin dari backend NestJS, lalu mundur ke mock API saat server belum aktif.
+ * @param {Function} fetcher - Implementasi Fetch API.
+ * @param {AbortSignal} [signal] - Sinyal pembatalan permintaan.
+ * @returns {Promise<Object>} Ringkasan yang sudah diverifikasi bentuknya.
+ */
+async function fetchAdminSummary(fetcher, signal) {
+  const options = { method: 'GET', signal, cache: 'no-store', credentials: 'include' };
+  let response;
+  try {
+    response = await fetcher(`${API_ORIGIN}/api/admin/summary`, options);
+    const result = await response.json();
+    if (response.ok && result?.status === 'success' && isSummary(result.data)) return result.data;
+  } catch (error) {
+    if (error?.name === 'AbortError') throw error;
+    if (signal?.aborted) throw new DOMException('dibatalkan', 'AbortError');
+  }
+  if (signal?.aborted) throw new DOMException('dibatalkan', 'AbortError');
+  try {
+    response = await fetcher('/api/admin/summary', { method: 'GET', signal, cache: 'no-store' });
+    const result = await response.json();
+    if (!response.ok || !result || result.status !== 'success' || !isSummary(result.data)) {
+      throw new AdminApiError('Bentuk data server tidak sesuai. Coba muat ulang.', response.status);
+    }
+    return result.data;
+  } catch (error) {
+    if (error?.name === 'AbortError' || error instanceof AdminApiError) throw error;
+    throw new AdminApiError('Tidak dapat terhubung ke server. Coba muat ulang.');
+  }
 }
 
 export const adminApi = createAdminApi();

@@ -55,7 +55,7 @@ export function AdminDashboard() {
         {loading ? 'Memuat ringkasan…' : 'Muat ulang ringkasan'}
       </button>
     </header>
-    <p className={`${styles.hint} mt-4`} role="status">{loading ? 'Mengambil ringkasan terbaru dari server…' :
+    <p className={`${styles.hint} mt-4`} role="status">{loading ? 'Mengambil ringkasan terbaru dari server API…' :
       updated ? `Diperbarui ${new Intl.DateTimeFormat('id-ID', { timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(updated)} WIB.` : 'Ringkasan belum tersedia.'}</p>
     {error && <div role="alert" className={`${styles.feedback} ${styles.error}`}>
       <p>{error} {summary && 'Angka sebelumnya tetap ditampilkan.'}</p>
@@ -69,7 +69,7 @@ export function AdminDashboard() {
       </p>}
       <div className={styles.overview}>
         <section className={styles.panel} aria-labelledby="admin-activity-title">
-          <h2 id="admin-activity-title">Ringkasan aktivitas</h2><p className={styles.muted}>Berdasarkan data yang tersimpan melalui mock API.</p>
+          <h2 id="admin-activity-title">Ringkasan aktivitas</h2><p className={styles.muted}>Berdasarkan data agregat dari server API.</p>
           <dl className={styles.details}>{[
             ['Total pengguna', summary.totalUsers], ['Pengajar', summary.totalTeachers], ['Administrator', summary.totalAdmins],
             ['Transaksi menunggu pembayaran', summary.pendingTransactions], ['Esai menunggu penilaian', summary.pendingEssays],
