@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
-import { authenticateUser } from '../actions';
+import { loginAccount, mapAuthSessionUser } from '../api';
 
 function EyeIcon() {
   return (
@@ -86,7 +86,7 @@ export function LoginForm() {
     setPasswordError(!password ? 'Kata sandi wajib diisi.' : '');
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
       e.stopPropagation();
@@ -106,20 +106,19 @@ export function LoginForm() {
       return;
     }
 
+    setIsLoading(true);
     try {
-      const result = authenticateUser({ email, password });
-      if (result.status !== 'success') {
-        setErrorMessage(result.message || 'Email atau kata sandi yang Anda masukkan salah.');
-        return;
-      }
+      const result = await loginAccount({ email: email.trim(), password });
+      const sessionUser = mapAuthSessionUser(result.data);
 
-      setIsLoading(true);
+      signIn(sessionUser);
       if (typeof showToast === 'function') {
-        showToast('Kredensial valid. Silakan verifikasi kode 2FA Anda.', 'info');
+        showToast(result.message || 'Login berhasil.', 'success');
       }
-      router.push(`/verify-2fa?email=${encodeURIComponent(result.user.email)}&role=${result.user.role}`);
-    } catch {
-      setErrorMessage('Terjadi kesalahan saat memproses login. Silakan coba lagi.');
+      router.push(`/${sessionUser.role}/dashboard`);
+    } catch (err) {
+      setErrorMessage(err?.message || 'Email atau kata sandi yang Anda masukkan salah.');
+      setIsLoading(false);
     }
   }
   function handleQuickLogin(role) {
