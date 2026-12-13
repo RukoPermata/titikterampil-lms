@@ -1,8 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { tryouts as initialTryouts, questions } from '@/src/data/mock';
-import { saveTryoutPackage } from '@/src/features/tryout-management/actions';
+import { useEffect, useMemo, useState } from 'react';
 
 const createEmptyForm = () => ({
   title: '',
@@ -13,13 +11,37 @@ const createEmptyForm = () => ({
 });
 
 export default function TryoutsPage() {
-  const [tryouts, setTryouts] = useState(initialTryouts);
+  const [tryouts, setTryouts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [levelFilter, setLevelFilter] = useState('all');
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(createEmptyForm);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    async function fetchTryouts() {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/tryouts`
+        );
+
+        if (!response.ok) {
+          throw new Error('Gagal mengambil data paket tryout');
+        }
+
+        const data = await response.json();
+        setTryouts(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchTryouts();
+  }, []);
 
   const filteredTryouts = useMemo(
     () =>
@@ -59,7 +81,8 @@ export default function TryoutsPage() {
     }));
   }
 
-  function handleSubmit(event) {
+
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const title = form.title.trim();
@@ -95,58 +118,82 @@ export default function TryoutsPage() {
     }
 
     const tryoutData = {
-      id: editingId ?? `tryout-${Date.now()}`,
       title,
       level: form.level,
-      grade,
+      grade: String(grade),
       subject,
       durationMinutes,
+      price: 0,
+      isFree: true,
+      status: 'draft',
     };
 
-    // Validasi paket menggunakan actions.js.
-    const result = saveTryoutPackage(tryoutData);
+    try {
+      const url = editingId
+        ? `${process.env.NEXT_PUBLIC_API_URL}/tryouts/${editingId}`
+        : `${process.env.NEXT_PUBLIC_API_URL}/tryouts`;
 
-    if (result.status !== 'success') {
-      setError(result.message ?? 'Data paket tryout tidak valid.');
-      return;
+      const response = await fetch(url, {
+        method: editingId ? 'PATCH' : 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(tryoutData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          Array.isArray(result.message)
+            ? result.message.join(', ')
+            : result.message || 'Gagal menyimpan paket tryout.'
+        );
+      }
+
+      if (editingId) {
+        setTryouts((current) =>
+          current.map((test) =>
+            test.id === editingId ? result : test
+          )
+        );
+      } else {
+        setTryouts((current) => [...current, result]);
+      }
+
+      setShowForm(false);
+      setEditingId(null);
+      setForm(createEmptyForm());
+      setError('');
+    } catch (error) {
+      setError(error.message);
     }
-
-    const candidate = result.data;
-
-    // Update atau tambahkan paket ke state.
-    if (editingId) {
-      setTryouts((current) =>
-        current.map((test) =>
-          test.id === editingId ? candidate : test
-        )
-      );
-    } else {
-      setTryouts((current) => [...current, candidate]);
-    }
-
-    setShowForm(false);
-    setEditingId(null);
-    setForm(createEmptyForm());
-    setError('');
   }
 
-  function handleDelete(test) {
-    const hasQuestions = questions.some(
-      (question) => question.tryoutId === test.id
-    );
-
-    if (hasQuestions) {
-      setError(
-        'Paket ini masih memiliki soal terkait. Penghapusan dibatalkan.'
+  async function handleDelete(test) {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/tryouts/${test.id}`,
+        {
+          method: 'DELETE',
+        }
       );
-      return;
+
+      if (!response.ok) {
+        const result = await response.json();
+        throw new Error(
+          result.message || 'Gagal menghapus paket tryout'
+        );
+      }
+
+      setTryouts((current) =>
+        current.filter((item) => item.id !== test.id)
+      );
+
+      setError('');
+    } catch (error) {
+      setError(error.message);
     }
-
-    setTryouts((current) =>
-      current.filter((item) => item.id !== test.id)
-    );
-
-    setError('');
   }
 
   return (
