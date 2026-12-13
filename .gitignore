@@ -1,8 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
-/.pnp
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -11,14 +11,14 @@
 !.yarn/versions
 
 # testing
-/coverage
+coverage/
 
 # next.js
-/.next/
-/out/
+.next/
+out/
 
 # production
-/build
+build/
 
 # misc
 .DS_Store
@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!example.env
 
 # vercel
 .vercel
@@ -43,7 +45,7 @@ next-env.d.ts
 # Modul: Pengecualian source pengumpulan COTS
 # Author: Tim Titik Terampil; tanggung jawab: kebersihan source pengumpulan.
 # @todo: Periksa arsip kontribusi sebelum dikumpulkan.
-/dist/
+dist/
 
 # Private brief and meeting notes
 private/
