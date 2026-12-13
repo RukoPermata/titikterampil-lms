@@ -1,14 +1,43 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { fetchStudentsForMembership, updateStudentMembership } from "@/src/features/grading/api";
 import { getStudentsForMembership_103022400061, toggleMembership_103022400061 } from "@/src/features/questions/actions";
 
 export default function MembersManagementPage_103022400061() {
   const [students, setStudents_103022400061] = useState(() => getStudentsForMembership_103022400061());
   const [search, setSearch_103022400061] = useState("");
-  function handleToggleMember_103022400061(id) {
-    const updated = toggleMembership_103022400061(id);
-    setStudents_103022400061(updated);
+
+  useEffect(() => {
+    let active = true;
+    fetchStudentsForMembership()
+      .then((rows) => {
+        if (active && Array.isArray(rows) && rows.length > 0) {
+          setStudents_103022400061(rows);
+        }
+      })
+      .catch(() => {
+        // Gunakan data lokal jika server API belum aktif.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  async function handleToggleMember_103022400061(id) {
+    const target = students.find((st) => st.id === id);
+    if (!target) return;
+    try {
+      const updated = await updateStudentMembership(String(id), !target.isMember);
+      setStudents_103022400061((prev) =>
+        prev.map((st) => (st.id === id ? { ...st, isMember: updated?.isMember ?? !st.isMember } : st))
+      );
+    } catch (err) {
+      if ((err?.message || "").includes("Tidak dapat terhubung ke server API")) {
+        const updated = toggleMembership_103022400061(id);
+        setStudents_103022400061(updated);
+      }
+    }
   }
 
   const filteredStudents = students.filter(
