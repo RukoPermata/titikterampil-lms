@@ -4,7 +4,8 @@
  * Tanggung jawab: Mengelola sesi autentikasi dan peran (Siswa, Pengajar, Admin) dengan persistensi storage.
  */
 'use client';
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { fetchCurrentSession, logoutAccount } from '@/src/features/auth/api';
 
 const DemoContext = createContext(null);
 const supportedRoles = ['student', 'teacher', 'admin'];
@@ -50,6 +51,47 @@ export function DemoProvider({ children }) {
     }
   });
 
+  const [isSessionLoading, setIsSessionLoading] = useState(() => !user);
+
+  // Sinkronkan sesi terverifikasi dari server (cookie HttpOnly via GET /api/auth/me)
+  useEffect(() => {
+    let active = true;
+
+    async function syncServerSession() {
+      const result = await fetchCurrentSession();
+      if (!active) return;
+
+      if (result.authenticated === true && result.user) {
+        setUser(result.user);
+        try {
+          sessionStorage.setItem('titikterampil_active_session', JSON.stringify(result.user));
+        } catch {
+          // Abaikan bila storage gagal
+        }
+        setIsSessionLoading(false);
+        return;
+      }
+
+      if (result.authenticated === false) {
+        setUser((prev) => {
+          if (prev?.authMode !== 'server') return prev;
+          try {
+            sessionStorage.removeItem('titikterampil_active_session');
+          } catch {
+            // Abaikan bila storage gagal
+          }
+          return null;
+        });
+      }
+      setIsSessionLoading(false);
+    }
+
+    syncServerSession();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   /**
    * Mengaktifkan peran atau akun demo yang dipilih pengguna.
    * @param {string|Object} target - Peran ('student' | 'teacher' | 'admin') atau user lengkap.
@@ -75,7 +117,7 @@ export function DemoProvider({ children }) {
   }
 
   /**
-   * Menghapus sesi demo aktif.
+   * Menghapus sesi lokal sekaligus mencabut sesi cookie HttpOnly di server.
    * @returns {void}
    */
   function signOut() {
@@ -87,6 +129,7 @@ export function DemoProvider({ children }) {
     } catch {
       // Abaikan bila storage gagal
     }
+    void logoutAccount();
   }
 
   /**
@@ -112,7 +155,7 @@ export function DemoProvider({ children }) {
   }
 
   return (
-    <DemoContext.Provider value={{ user, signIn, signOut, updateUser }}>
+    <DemoContext.Provider value={{ user, isSessionLoading, signIn, signOut, updateUser }}>
       {children}
     </DemoContext.Provider>
   );

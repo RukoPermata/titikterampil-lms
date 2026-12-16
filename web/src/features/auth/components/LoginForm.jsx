@@ -5,12 +5,13 @@
  */
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
 import { loginAccount, mapAuthSessionUser } from '../api';
+import { GoogleAuthButton } from './GoogleAuthButton';
 
 function EyeIcon() {
   return (
@@ -45,7 +46,17 @@ export function LoginForm() {
   const [passwordTouched, setPasswordTouched] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const hasCredError = Boolean(errorMessage);
+  // Baca pesan galat OAuth dari query string tanpa setState di dalam useEffect
+  const oauthErrorFromUrl = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get('oauth_error') || '',
+    () => '',
+  );
+  const [oauthErrorDismissed, setOauthErrorDismissed] = useState(false);
+  const activeErrorMessage =
+    errorMessage || (!oauthErrorDismissed ? oauthErrorFromUrl : '');
+
+  const hasCredError = Boolean(activeErrorMessage);
 
   function checkEmailRules(val) {
     const trimmed = String(val ?? '').trim();
@@ -61,6 +72,7 @@ export function LoginForm() {
     const val = e.target.value;
     setEmail(val);
     setErrorMessage('');
+    setOauthErrorDismissed(true);
     if (emailTouched || val.length > 0) {
       setEmailTouched(true);
       setEmailError(checkEmailRules(val));
@@ -93,6 +105,7 @@ export function LoginForm() {
     }
 
     setErrorMessage('');
+    setOauthErrorDismissed(true);
     setEmailTouched(true);
     setPasswordTouched(true);
 
@@ -109,8 +122,21 @@ export function LoginForm() {
     setIsLoading(true);
     try {
       const result = await loginAccount({ email: email.trim(), password });
-      const sessionUser = mapAuthSessionUser(result.data);
 
+      if (result.data?.requiresTwoFactor && result.data?.challengeId) {
+        if (typeof showToast === 'function') {
+          showToast(
+            result.message || 'Kode verifikasi 6 digit telah dikirim ke email Anda.',
+            'info',
+          );
+        }
+        router.push(
+          `/verify-2fa?challengeId=${encodeURIComponent(result.data.challengeId)}&email=${encodeURIComponent(result.data.email || email.trim())}`,
+        );
+        return;
+      }
+
+      const sessionUser = mapAuthSessionUser(result.data);
       signIn(sessionUser);
       if (typeof showToast === 'function') {
         showToast(result.message || 'Login berhasil.', 'success');
@@ -137,9 +163,9 @@ export function LoginForm() {
         <h1>Masuk ke akunmu.</h1>
         <p>Akses ruang belajar, tryout CBT, dan dashboard akademik.</p>
 
-        {errorMessage && (
+        {activeErrorMessage && (
           <div className="alert-error" role="alert">
-            {errorMessage}
+            {activeErrorMessage}
           </div>
         )}
 
@@ -187,6 +213,8 @@ export function LoginForm() {
             {isLoading ? 'Memproses...' : 'Masuk'}
           </button>
         </form>
+
+        <GoogleAuthButton label="Masuk dengan Google" />
 
         <div className="demo-hints">
           <p style={{ margin: '0 0 8px' }}>

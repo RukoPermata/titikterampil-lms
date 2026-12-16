@@ -10,6 +10,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
+import { mapAuthSessionUser, saveOnboarding } from '@/src/features/auth/api';
+
+const GRADE_OPTIONS = {
+  SD: [4, 5, 6],
+  SMP: [7, 8, 9],
+  SMA: [10, 11, 12, 'Gap Year'],
+  Umum: ['Umum'],
+};
 
 /**
  * Komponen onboarding personalisasi awal siswa baru.
@@ -20,20 +28,47 @@ export function OnboardingForm() {
   const { user, updateUser } = useDemo();
   const showToast = useToast();
 
-  const isHighSchoolOrGapYear = user?.level === 'SMA' || user?.level === 'Umum';
+  const needsIdentitySetup =
+    user?.authMode === 'server' && (!user?.whatsapp || user?.hasProfile === false);
 
-  const [stream, setStream] = useState('Saintek');
-  const [readiness, setReadiness] = useState('Cukup siap');
+  const [whatsapp, setWhatsapp] = useState(user?.whatsapp || '');
+  const [level, setLevel] = useState(user?.level || 'SMA');
+  const [grade, setGrade] = useState(String(user?.grade || '12'));
+  const [stream, setStream] = useState(user?.stream || 'Saintek');
+  const [readiness, setReadiness] = useState(user?.readiness || 'Cukup siap');
   const [target1, setTarget1] = useState(user?.studyTargets?.[0] || '');
   const [target2, setTarget2] = useState(user?.studyTargets?.[1] || '');
   const [target3, setTarget3] = useState(user?.studyTargets?.[2] || '');
+  const [errorMessage, setErrorMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSave(e) {
+  const activeLevel = needsIdentitySetup ? level : (user?.level || 'SMA');
+  const isHighSchoolOrGapYear = activeLevel === 'SMA' || activeLevel === 'Umum';
+
+  function handleLevelChange(nextLevel) {
+    setLevel(nextLevel);
+    const available = GRADE_OPTIONS[nextLevel] || [];
+    if (available.length > 0) {
+      setGrade(String(available[0]));
+    }
+  }
+
+  async function handleSave(e) {
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
       e.stopPropagation();
     }
+    setErrorMessage('');
+
+    const cleanedWa = String(whatsapp ?? '').trim().replace(/[\s-]/g, '');
+    if (needsIdentitySetup) {
+      const waPattern = /^(\+628|628|08)[0-9]{8,12}$/;
+      if (!cleanedWa || !waPattern.test(cleanedWa)) {
+        setErrorMessage('Nomor WhatsApp wajib diisi dengan format 08 atau 628 (10-14 digit).');
+        return;
+      }
+    }
+
     setIsSubmitting(true);
 
     const studyTargets = [target1, target2, target3]
@@ -42,20 +77,32 @@ export function OnboardingForm() {
       .slice(0, 3);
 
     const updatedProfile = {
+      ...(needsIdentitySetup ? { whatsapp: cleanedWa, level, grade: String(grade) } : {}),
       stream,
       readiness,
       studyTargets,
     };
 
-    if (typeof updateUser === 'function') {
-      updateUser(updatedProfile);
-    }
+    try {
+      if (user?.authMode === 'server') {
+        const result = await saveOnboarding(updatedProfile);
+        const synced = mapAuthSessionUser(result.data);
+        if (typeof updateUser === 'function') {
+          updateUser(synced);
+        }
+      } else if (typeof updateUser === 'function') {
+        updateUser(updatedProfile);
+      }
 
-    if (typeof showToast === 'function') {
-      showToast('Personalisasi awal berhasil disimpan.', 'success');
-    }
+      if (typeof showToast === 'function') {
+        showToast('Personalisasi awal berhasil disimpan.', 'success');
+      }
 
-    router.push('/student/dashboard');
+      router.push('/student/dashboard');
+    } catch (err) {
+      setErrorMessage(err?.message || 'Gagal menyimpan personalisasi awal.');
+      setIsSubmitting(false);
+    }
   }
 
   function handleSkip() {
@@ -75,27 +122,79 @@ export function OnboardingForm() {
           Bantu kami menyiapkan rekomendasi tryout CBT dan materi yang sesuai dengan target akademik Anda.
         </p>
 
-        <form onSubmit={handleSave} noValidate action="#">
-          {/* 1. Ringkasan Jenjang Terpilih */}
-          <div className="form-group">
-            <label>Jenjang Pendidikan Anda</label>
-            <div
-              style={{
-                padding: '12px 14px',
-                background: 'var(--accent-soft)',
-                borderRadius: '8px',
-                border: '1px solid var(--line)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <strong style={{ color: 'var(--primary)' }}>
-                {user?.level || 'SMA'} / Kelas {user?.grade || 12}
-              </strong>
-              <small className="muted">Telah dikonfirmasi saat pendaftaran</small>
-            </div>
+        {errorMessage && (
+          <div className="alert-error" role="alert">
+            {errorMessage}
           </div>
+        )}
+
+        <form onSubmit={handleSave} noValidate action="#">
+          {/* 1. Data Awal (WhatsApp & Jenjang untuk akun Google baru, atau ringkasan jenjang) */}
+          {needsIdentitySetup ? (
+            <>
+              <div className="form-group">
+                <label htmlFor="onboarding-wa">Nomor WhatsApp *</label>
+                <input
+                  id="onboarding-wa"
+                  type="tel"
+                  placeholder="Contoh: 081234567890"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value.replace(/[^\d+]/g, ''))}
+                  required
+                />
+                <small className="muted">Wajib dilengkapi untuk akun Google agar menerima jadwal tryout.</small>
+              </div>
+              <div className="form-row">
+                <div className="form-group">
+                  <label htmlFor="onboarding-level">Jenjang Pendidikan *</label>
+                  <select
+                    id="onboarding-level"
+                    value={level}
+                    onChange={(e) => handleLevelChange(e.target.value)}
+                  >
+                    <option value="SD">SD (Kelas 4-6)</option>
+                    <option value="SMP">SMP (Kelas 7-9)</option>
+                    <option value="SMA">SMA / SMK / Gap Year</option>
+                    <option value="Umum">Umum / Alumni</option>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="onboarding-grade">Tingkat Kelas *</label>
+                  <select
+                    id="onboarding-grade"
+                    value={grade}
+                    onChange={(e) => setGrade(e.target.value)}
+                  >
+                    {(GRADE_OPTIONS[level] || []).map((g) => (
+                      <option key={g} value={g}>
+                        {typeof g === 'number' ? `Kelas ${g}` : g}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="form-group">
+              <label>Jenjang Pendidikan Anda</label>
+              <div
+                style={{
+                  padding: '12px 14px',
+                  background: 'var(--accent-soft)',
+                  borderRadius: '8px',
+                  border: '1px solid var(--line)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <strong style={{ color: 'var(--primary)' }}>
+                  {user?.level || 'SMA'} / Kelas {user?.grade || 12}
+                </strong>
+                <small className="muted">Telah dikonfirmasi saat pendaftaran</small>
+              </div>
+            </div>
+          )}
 
           {/* 2. Rumpun Belajar */}
           <div className="form-group">

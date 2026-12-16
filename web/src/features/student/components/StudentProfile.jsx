@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
 import { updateProfile } from '@/src/features/auth/actions';
+import { mapAuthSessionUser, updateProfileAccount } from '@/src/features/auth/api';
 
 const gradeRanges = {
   SD: [4, 5, 6],
@@ -31,6 +32,7 @@ export function StudentProfile() {
   const [whatsapp, setWhatsapp] = useState(user?.whatsapp || '081234567890');
   const [level, setLevel] = useState(user?.level || 'SMA');
   const [grade, setGrade] = useState(user?.grade || 12);
+  const [stream, setStream] = useState(user?.stream || 'Saintek');
   const [readiness, setReadiness] = useState(user?.readiness || 'Cukup siap');
   const [target1, setTarget1] = useState(user?.studyTargets?.[0] || '');
   const [target2, setTarget2] = useState(user?.studyTargets?.[1] || '');
@@ -63,7 +65,7 @@ export function StudentProfile() {
    * Menyimpan pembaruan profil siswa.
    * @param {React.FormEvent<HTMLFormElement>} e - Event submit formulir.
    */
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
       e.stopPropagation();
@@ -97,7 +99,7 @@ export function StudentProfile() {
       .filter(Boolean)
       .slice(0, 3);
 
-    // 2. Panggil fungsi bisnis updateProfile
+    // 2. Panggil fungsi bisnis updateProfile untuk validasi klien
     const result = updateProfile({
       id: user.id,
       name,
@@ -116,17 +118,36 @@ export function StudentProfile() {
       return;
     }
 
-    // 3. Sinkronkan perubahan ke sesi aktif DemoProvider
-    if (result.user && typeof updateUser === 'function') {
-      updateUser(result.user);
-    }
+    try {
+      // 3. Simpan ke PostgreSQL bila sesi terverifikasi server, atau simpan lokal saat mode demo
+      if (user?.authMode === 'server') {
+        const apiResult = await updateProfileAccount({
+          fullname: name.trim(),
+          whatsapp: cleanedWa,
+          level,
+          grade: String(grade),
+          stream,
+          readiness,
+          studyTargets,
+        });
+        const synced = mapAuthSessionUser(apiResult.data);
+        if (typeof updateUser === 'function') {
+          updateUser(synced);
+        }
+      } else if (result.user && typeof updateUser === 'function') {
+        updateUser({ ...result.user, stream });
+      }
 
-    if (typeof showToast === 'function') {
-      showToast('Profil siswa berhasil diperbarui.', 'success');
-    }
+      if (typeof showToast === 'function') {
+        showToast('Profil siswa berhasil diperbarui.', 'success');
+      }
 
-    setSuccess('Profil berhasil diperbarui. Perubahan jenjang dan kelas langsung aktif.');
-    setIsSubmitting(false);
+      setSuccess('Profil berhasil diperbarui. Perubahan jenjang dan kelas langsung aktif.');
+    } catch (err) {
+      setError(err?.message || 'Gagal memperbarui profil siswa.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -239,17 +260,40 @@ export function StudentProfile() {
               </div>
             </div>
 
-            <div className="form-group">
-              <label htmlFor="readiness-level">Tingkat Kesiapan Belajar *</label>
-              <select
-                id="readiness-level"
-                value={readiness}
-                onChange={(e) => setReadiness(e.target.value)}
-              >
-                <option value="Masih mencari arah">Masih mencari arah</option>
-                <option value="Cukup siap">Cukup siap</option>
-                <option value="Sangat siap">Sangat siap</option>
-              </select>
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="profile-stream">Rumpun Minat Belajar</label>
+                <select
+                  id="profile-stream"
+                  value={stream}
+                  onChange={(e) => {
+                    setStream(e.target.value);
+                    setError('');
+                    setSuccess('');
+                  }}
+                >
+                  <option value="Saintek">Saintek / IPA</option>
+                  <option value="Soshum">Soshum / IPS</option>
+                  <option value="Campuran">Campuran / Umum</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="readiness-level">Tingkat Kesiapan Belajar *</label>
+                <select
+                  id="readiness-level"
+                  value={readiness}
+                  onChange={(e) => {
+                    setReadiness(e.target.value);
+                    setError('');
+                    setSuccess('');
+                  }}
+                >
+                  <option value="Masih mencari arah">Masih mencari arah</option>
+                  <option value="Cukup siap">Cukup siap</option>
+                  <option value="Sangat siap">Sangat siap</option>
+                </select>
+              </div>
             </div>
 
             {/* Target Studi Khusus SMA / Gap Year / Umum */}
@@ -319,6 +363,7 @@ export function StudentProfile() {
             <p><strong>Nama:</strong> {name || user?.name}</p>
             <p><strong>Email:</strong> {user?.email}</p>
             <p><strong>WhatsApp:</strong> {whatsapp || user?.whatsapp || '-'}</p>
+            <p><strong>Rumpun:</strong> {stream}</p>
             <p><strong>Kesiapan:</strong> {readiness}</p>
             {target1 && <p><strong>Target 1:</strong> {target1}</p>}
             <hr className="divider" />
