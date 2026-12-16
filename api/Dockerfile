@@ -22,4 +22,4 @@ COPY package.json ./
 
 USER node
 EXPOSE 4000/tcp
-ENTRYPOINT ["node", "dist/main.js"]
+ENTRYPOINT ["node", "dist/src/main.js"]
