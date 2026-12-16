@@ -25,6 +25,7 @@ export const studentProfilesTable = pgTable('student_profiles', {
     .references(() => usersTable.id, { onDelete: 'cascade' }),
   level: educationLevelEnum('level').notNull(),
   grade: varchar('grade', { length: 20 }).notNull(),
+  stream: varchar('stream', { length: 50 }),
   readiness: varchar('readiness', { length: 50 }),
   studyTargets: jsonb('study_targets').$type<string[]>().notNull().default([]),
   createdAt: timestamp('created_at', { withTimezone: true })
