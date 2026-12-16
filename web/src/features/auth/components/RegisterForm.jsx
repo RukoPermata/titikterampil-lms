@@ -12,6 +12,7 @@ import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
 import { validateRegistration } from '../actions';
 import { mapAuthSessionUser, registerAccount } from '../api';
+import { GoogleAuthButton } from './GoogleAuthButton';
 
 const GRADE_OPTIONS = {
   SD: [4, 5, 6],
@@ -449,6 +450,8 @@ export function RegisterForm() {
             {isLoading ? 'Mendaftarkan...' : 'Daftar Sekarang'}
           </button>
         </form>
+
+        <GoogleAuthButton label="Daftar dengan Google" />
 
         <div className="auth-footer">
           <span>Sudah memiliki akun?</span>

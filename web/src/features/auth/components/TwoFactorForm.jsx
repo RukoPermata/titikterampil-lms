@@ -1,7 +1,7 @@
 /**
  * Modul: Layar 04: Formulir Verifikasi Kode Email (2FA)
  * @author Kaisar Rayfa Al Baihaqqi (103022400110)
- * Tanggung jawab: simulasi verifikasi dua langkah (OTP 6 digit) setelah login email & kata sandi.
+ * Tanggung jawab: verifikasi dua langkah (OTP 6 digit via email) setelah login email & kata sandi.
  */
 'use client';
 
@@ -10,6 +10,11 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useDemo } from '@/src/components/DemoProvider';
 import { useToast } from '@/src/components/Toast';
+import {
+  mapAuthSessionUser,
+  resendTwoFactor,
+  verifyTwoFactor,
+} from '@/src/features/auth/api';
 
 function TwoFactorContent() {
   const router = useRouter();
@@ -17,13 +22,14 @@ function TwoFactorContent() {
   const { signIn } = useDemo();
   const showToast = useToast();
 
-  const role = searchParams.get('role') || 'student';
-  const email = searchParams.get('email') || 'siswa@titikterampil.id';
+  const challengeId = searchParams.get('challengeId') || '';
+  const email = searchParams.get('email') || '';
 
   const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
   const [timer, setTimer] = useState(60);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isResending, setIsResending] = useState(false);
 
   // Countdown timer 60 detik untuk kirim ulang kode
   useEffect(() => {
@@ -42,12 +48,17 @@ function TwoFactorContent() {
     }
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
       e.stopPropagation();
     }
     setError('');
+
+    if (!challengeId) {
+      setError('Sesi verifikasi tidak ditemukan. Silakan masuk kembali dari halaman login.');
+      return;
+    }
 
     if (otp.length !== 6) {
       setError('Masukkan 6 digit kode verifikasi yang valid.');
@@ -55,22 +66,43 @@ function TwoFactorContent() {
     }
 
     setIsSubmitting(true);
-
-    // Simulasi verifikasi OTP sukses untuk keperluan demo UTS
-    if (typeof showToast === 'function') {
-      showToast('Verifikasi 2FA berhasil. Selamat datang!', 'success');
+    try {
+      const result = await verifyTwoFactor({ challengeId, code: otp });
+      const sessionUser = mapAuthSessionUser(result.data);
+      signIn(sessionUser);
+      if (typeof showToast === 'function') {
+        showToast(result.message || 'Verifikasi 2FA berhasil. Selamat datang!', 'success');
+      }
+      router.push(`/${sessionUser.role}/dashboard`);
+    } catch (err) {
+      setError(err?.message || 'Kode verifikasi salah atau kedaluwarsa.');
+      setIsSubmitting(false);
     }
-    signIn(role);
-    router.push(`/${role}/dashboard`);
   }
 
-  function handleResend() {
-    if (timer > 0) return;
-    setTimer(60);
+  async function handleResend() {
+    if (timer > 0 || isResending) return;
+    if (!challengeId) {
+      setError('Sesi verifikasi tidak ditemukan. Silakan masuk kembali dari halaman login.');
+      return;
+    }
+
+    setIsResending(true);
     setError('');
-    setOtp('');
-    if (typeof showToast === 'function') {
-      showToast('Kode verifikasi baru telah dikirimkan ke email Anda.', 'info');
+    try {
+      const result = await resendTwoFactor({ challengeId });
+      setTimer(result.data?.resendCooldownSeconds || 60);
+      setOtp('');
+      if (typeof showToast === 'function') {
+        showToast(
+          result.message || 'Kode verifikasi baru telah dikirimkan ke email Anda.',
+          'info',
+        );
+      }
+    } catch (err) {
+      setError(err?.message || 'Gagal mengirim ulang kode verifikasi.');
+    } finally {
+      setIsResending(false);
     }
   }
 
@@ -85,7 +117,7 @@ function TwoFactorContent() {
         <h1>Verifikasi 2 Langkah</h1>
         <p className="muted" style={{ margin: '0 auto 20px', maxWidth: '44ch' }}>
           Kode verifikasi 6 digit telah dikirimkan ke alamat email: <br />
-          <strong style={{ color: 'var(--ink)' }}>{email}</strong>
+          <strong style={{ color: 'var(--ink)' }}>{email || 'email terdaftar Anda'}</strong>
         </p>
 
         {error && (
@@ -104,7 +136,7 @@ function TwoFactorContent() {
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
-              placeholder="123456"
+              placeholder="000000"
               value={otp}
               onChange={handleOtpChange}
               className={`otp-input ${error ? 'has-error' : ''}`}
@@ -117,7 +149,7 @@ function TwoFactorContent() {
             type="submit"
             className="button"
             style={{ width: '100%', marginTop: '16px' }}
-            disabled={isSubmitting}
+            disabled={isSubmitting || !challengeId}
           >
             {isSubmitting ? 'Memverifikasi...' : 'Verifikasi dan Masuk'}
           </button>
@@ -131,18 +163,19 @@ function TwoFactorContent() {
               type="button"
               className="otp-resend-btn"
               onClick={handleResend}
+              disabled={isResending || !challengeId}
             >
-              Kirim Ulang Kode Verifikasi
+              {isResending ? 'Mengirim ulang...' : 'Kirim Ulang Kode Verifikasi'}
             </button>
           )}
         </div>
 
         <div className="demo-hints" style={{ textAlign: 'left' }}>
           <p style={{ margin: '0 0 4px', fontWeight: 700, color: 'var(--ink)' }}>
-            Simulasi Demo UTS:
+            Informasi Verifikasi Email:
           </p>
           <p style={{ margin: 0, fontSize: '12px' }}>
-            Anda dapat memasukkan 6 digit angka apa saja (contoh: <code>123456</code>) untuk menyelesaikan verifikasi dua langkah ini.
+            Periksa kotak masuk atau folder Spam pada email Anda. Kode berlaku 5 menit, hanya dapat dipakai sekali, dan dibatasi maksimal 5 percobaan.
           </p>
         </div>
 

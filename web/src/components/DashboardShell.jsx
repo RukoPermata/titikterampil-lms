@@ -20,7 +20,7 @@ import { useDemo } from './DemoProvider';
  */
 export function DashboardShell({ role, children }) {
   // 1. Baca sesi dan alamat aktif untuk status menu.
-  const { user, signOut } = useDemo();
+  const { user, isSessionLoading, signOut } = useDemo();
   const pathname = usePathname();
   // Hindari perbedaan render SSR dan hidrasi client dengan useSyncExternalStore
   const isMounted = useSyncExternalStore(
@@ -29,10 +29,13 @@ export function DashboardShell({ role, children }) {
     () => false
   );
 
-  if (!isMounted) {
+  if (!isMounted || (!user && isSessionLoading)) {
     return (
-      <main id="main" className="auth-page" style={{ opacity: 0 }}>
-        <section className="panel" />
+      <main id="main" className="auth-page" style={{ opacity: isMounted ? 1 : 0 }}>
+        <section className="panel">
+          <p className="eyebrow">MEMUAT SESI</p>
+          <h1>Memverifikasi akun Anda...</h1>
+        </section>
       </main>
     );
   }
@@ -79,8 +82,10 @@ export function DashboardShell({ role, children }) {
             </Link>
           ))}
         </nav>
-        <button className="secondary" onClick={signOut}>Keluar dari demo</button>
-        <small>Frontend MVP · Data contoh</small>
+        <button className="secondary" onClick={signOut}>
+          {user.authMode === 'server' ? 'Keluar' : 'Keluar dari demo'}
+        </button>
+        <small>{user.authMode === 'server' ? 'Sesi terverifikasi server' : 'Frontend MVP · Data contoh'}</small>
       </aside>
       <div className="workspace">
         <header className="topbar">
