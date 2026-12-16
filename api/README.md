@@ -21,6 +21,7 @@ npm run lint          # Pemeriksaan ESLint
 npm test              # Menjalankan unit test Jest
 npm run db:generate   # Generate migrasi SQL dari src/database/schema/
 npm run db:migrate    # Jalankan migrasi ke PostgreSQL
+npm run db:push       # Sinkronisasi langsung skema ke DB lokal/dev kosong
 npm run db:studio     # Buka Drizzle Studio
 ```
 
@@ -31,12 +32,13 @@ api/src/
 ├── main.ts                  # Bootstrap NestJS (/api prefix, CORS, ValidationPipe)
 ├── app.module.ts            # Root module & registrasi seluruh modul domain
 ├── app.controller.ts        # GET /api/health
-├── common/                  # Guard, decorator, interceptor, dan filter bersama
+├── common/
+│   └── auth/                # SessionAuthMiddleware, AuthGuard, RolesGuard, @Roles, @CurrentUser
 ├── database/
 │   ├── database.module.ts   # Modul global Drizzle ORM + pg.Pool (DRIZZLE_DB)
 │   └── schema/              # Skema tabel PostgreSQL (ekspor lewat schema/index.ts)
 └── modules/
-    ├── auth/                # Kaisar — Register, Login, 2FA OTP Email, Google OAuth
+    ├── auth/                # Kaisar — Register, Login, Sesi HttpOnly, 2FA OTP Email, Google OAuth, Onboarding & Profil
     ├── users/               # Rayazka & Kaisar — Manajemen pengguna, profil, member
     ├── tryouts/             # Farrel — Paket tryout & subtes
     ├── questions/           # Farrel — Bank soal 5 tipe & impor CSV/Excel
