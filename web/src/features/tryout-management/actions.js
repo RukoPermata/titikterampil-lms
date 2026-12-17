@@ -14,6 +14,16 @@
  * @param {Object} question
  * @returns {{status: string, data?: Object, message?: string}}
  */
+
+/**
+ * Memvalidasi dan menyiapkan berbagai jenis soal.
+ * Jenis soal:
+ * - multiple_choice
+ * - multiple_select
+ * - true_false
+ * - short_answer
+ * - essay
+ */
 export function saveQuestion(question) {
   if (
     !question ||
@@ -26,27 +36,21 @@ export function saveQuestion(question) {
     };
   }
 
-  if (
-    !Array.isArray(question.options) ||
-    question.options.length < 2 ||
-    question.options.some(
-      (option) => typeof option !== 'string' || !option.trim()
-    )
-  ) {
-    return {
-      status: 'error',
-      message: 'Minimal dua opsi jawaban wajib diisi.',
-    };
-  }
+  // Kompatibilitas dengan data lama yang belum memiliki type.
+  const type = question.type ?? 'multiple_choice';
 
-  if (
-    !Number.isInteger(question.correctIndex) ||
-    question.correctIndex < 0 ||
-    question.correctIndex >= question.options.length
-  ) {
+  const supportedTypes = [
+    'multiple_choice',
+    'multiple_select',
+    'true_false',
+    'short_answer',
+    'essay',
+  ];
+
+  if (!supportedTypes.includes(type)) {
     return {
       status: 'error',
-      message: 'Pilih kunci jawaban yang valid.',
+      message: 'Jenis soal tidak valid.',
     };
   }
 
@@ -59,14 +63,108 @@ export function saveQuestion(question) {
     };
   }
 
-  const options = question.options.map((option) => option.trim());
+  let options = [];
+  let correctIndex = null;
+  let correctIndices = [];
+  let correctAnswer = '';
 
-  if (new Set(options.map((option) => option.toLowerCase())).size !== options.length) {
-    return {
-      status: 'error',
-      message: 'Opsi jawaban tidak boleh duplikat.',
-    };
+  // Pilihan ganda dan pilihan ganda kompleks.
+  if (
+    type === 'multiple_choice' ||
+    type === 'multiple_select'
+  ) {
+    if (
+      !Array.isArray(question.options) ||
+      question.options.length < 2 ||
+      question.options.some(
+        (option) =>
+          typeof option !== 'string' || !option.trim()
+      )
+    ) {
+      return {
+        status: 'error',
+        message: 'Minimal dua opsi jawaban wajib diisi.',
+      };
+    }
+
+    options = question.options.map((option) => option.trim());
+
+    if (
+      new Set(options.map((option) => option.toLowerCase())).size !==
+      options.length
+    ) {
+      return {
+        status: 'error',
+        message: 'Opsi jawaban tidak boleh duplikat.',
+      };
+    }
+
+    if (type === 'multiple_choice') {
+      correctIndex = Number(question.correctIndex);
+
+      if (
+        !Number.isInteger(correctIndex) ||
+        correctIndex < 0 ||
+        correctIndex >= options.length
+      ) {
+        return {
+          status: 'error',
+          message: 'Pilih satu kunci jawaban yang valid.',
+        };
+      }
+    }
+
+    if (type === 'multiple_select') {
+      correctIndices = Array.isArray(question.correctIndices)
+        ? [...new Set(question.correctIndices.map(Number))]
+        : [];
+
+      if (
+        correctIndices.length === 0 ||
+        correctIndices.some(
+          (index) =>
+            !Number.isInteger(index) ||
+            index < 0 ||
+            index >= options.length
+        )
+      ) {
+        return {
+          status: 'error',
+          message: 'Pilih minimal satu kunci jawaban yang valid.',
+        };
+      }
+    }
   }
+
+  // Benar atau salah.
+  if (type === 'true_false') {
+    options = ['Benar', 'Salah'];
+    correctIndex = Number(question.correctIndex);
+
+    if (![0, 1].includes(correctIndex)) {
+      return {
+        status: 'error',
+        message: 'Pilih jawaban Benar atau Salah.',
+      };
+    }
+  }
+
+  // Isian singkat.
+  if (type === 'short_answer') {
+    if (
+      typeof question.correctAnswer !== 'string' ||
+      !question.correctAnswer.trim()
+    ) {
+      return {
+        status: 'error',
+        message: 'Kunci jawaban isian singkat wajib diisi.',
+      };
+    }
+
+    correctAnswer = question.correctAnswer.trim();
+  }
+
+  // Esai tidak memerlukan kunci jawaban otomatis.
 
   if (
     question.explanation !== undefined &&
@@ -80,8 +178,12 @@ export function saveQuestion(question) {
 
   const data = {
     ...question,
+    type,
     prompt: question.prompt.trim(),
     options,
+    correctIndex,
+    correctIndices,
+    correctAnswer,
     weight,
     explanation: question.explanation?.trim() ?? '',
   };
@@ -276,9 +378,9 @@ export function buildReport(attempts, filters = {}) {
   const attemptCount = scores.length;
   const averageScore = attemptCount
     ? Number(
-        (scores.reduce((total, score) => total + score, 0) / attemptCount)
-          .toFixed(2)
-      )
+      (scores.reduce((total, score) => total + score, 0) / attemptCount)
+        .toFixed(2)
+    )
     : 0;
   const highestScore = attemptCount ? Math.max(...scores) : 0;
 
