@@ -1024,6 +1024,144 @@ summary { cursor: pointer; font-weight: 700; }
   text-align: center;
 }
 
+.question-type-select {
+  width: 100%;
+  padding: 12px 40px 12px 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b4332' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+
+  cursor: pointer;
+}
+
+/* Checkbox dan radio berada di sebelah kiri teks */
+.option-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+/* Ukuran checkbox dan radio tidak melebar */
+.option-row input[type="checkbox"],
+.option-row input[type="radio"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Teks subtes */
+.option-row span {
+  flex: 1;
+  text-align: left;
+}
+
+/* Input teks pilihan jawaban */
+.option-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.question-type-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #e8f0ec;
+  color: #174b3c;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.question-subtests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.question-subtest-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background-color: #e8f0eb;
+  color: #194638;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.question-subtest-empty {
+  color: #888;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.selected-subtests {
+  margin-bottom: 20px;
+}
+
+.selected-subtests > strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.selected-subtest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selected-subtest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #e8f0eb;
+  color: #194638;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.selected-subtest-chip button {
+  border: none;
+  background: transparent;
+  color: #194638;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.selected-subtest-chip button:hover {
+  color: #c0392b;
+}
+
+.selected-subtest-list small {
+  color: #888;
+  font-style: italic;
+}
+
+.subtest-picker .question-field {
+  margin-bottom: 16px;
+}
+
 @media (max-width: 600px) {
   .questions-header {
     align-items: flex-start;
@@ -1142,15 +1280,18 @@ summary { cursor: pointer; font-weight: 700; }
 
 .tryouts-table-wrapper {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--line);
+  overflow-y: hidden;
+  box-sizing: border-box;
   border-radius: 12px;
-  background: var(--white);
 }
 
 .tryouts-table {
   width: 100%;
+  min-width: 1100px;
   border-collapse: collapse;
+  table-layout: auto;
   text-align: left;
 }
 
@@ -1207,6 +1348,178 @@ summary { cursor: pointer; font-weight: 700; }
   text-align: center;
 }
 
+.tryout-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tryout-status.published {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.tryout-status.draft {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.subtests-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tryout-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dcded5;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+  background-color: #fff;
+  color: #183f32;
+}
+
+.tryout-field textarea:focus {
+  outline: none;
+  border-color: #194c3b;
+}
+
+.tryout-subtests-section .tryout-form {
+  margin-top: 20px;
+}
+
+/* Container pengelolaan subtes */
+.tryout-subtests-section {
+  margin-top: 24px;
+  padding: 20px 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+/* Judul subtes */
+.tryout-subtests-section > h2 {
+  margin: 0 0 20px;
+}
+
+/* Daftar subtes */
+.subtests-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+/* Setiap item subtes */
+.subtests-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.subtests-list li:last-child {
+  border-bottom: none;
+}
+
+/* Informasi subtes */
+.subtest-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subtest-info strong {
+  font-size: 16px;
+  color: #193f34;
+}
+
+.subtest-info span {
+  font-size: 14px;
+  color: #777777;
+}
+
+/* Tombol Edit dan Hapus */
+.subtest-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.subtest-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subtest-actions button:first-child {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.subtest-actions button:last-child {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.subtest-actions button:hover {
+  opacity: 0.8;
+}
+
+/* Input dan dropdown form Paket Tryout */
+.tryout-field input,
+.tryout-field select,
+.tryout-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.tryout-field input:focus,
+.tryout-field select:focus,
+.tryout-field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(25, 70, 56, 0.1);
+}
+
+.tryout-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.tryout-free-option {
+  margin: 4px 0 16px;
+}
+
+.tryout-free-option label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.tryout-free-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
 @media (max-width: 600px) {
   .tryouts-header {
     align-items: stretch;
@@ -1222,8 +1535,9 @@ summary { cursor: pointer; font-weight: 700; }
 
   .tryouts-search,
   .tryouts-filter {
-    width: 100%;
+    max-width: none;
     min-width: 0;
+    background-color: #fff;
   }
 
   .tryout-form {
