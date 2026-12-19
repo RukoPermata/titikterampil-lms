@@ -6,13 +6,23 @@ import {
   ParseUUIDPipe,
   Patch,
   Query,
+  UseGuards,
 } from '@nestjs/common';
+import {
+  AuthGuard,
+  type AuthenticatedUser,
+  CurrentUser,
+  Roles,
+  RolesGuard,
+} from '../../common/auth';
 import { GradeEssayDto } from './dto/grade-essay.dto';
 import { QueryGradingDto } from './dto/query-grading.dto';
 import { UpdateMemberDto } from './dto/update-member.dto';
 import { GradingService } from './grading.service';
 
 @Controller('grading')
+@UseGuards(AuthGuard, RolesGuard)
+@Roles('teacher', 'admin')
 export class GradingController {
   constructor(private readonly gradingService: GradingService) {}
 
@@ -53,7 +63,8 @@ export class GradingController {
   gradeSubmission(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: GradeEssayDto,
+    @CurrentUser() user?: AuthenticatedUser,
   ) {
-    return this.gradingService.gradeSubmission(id, dto);
+    return this.gradingService.gradeSubmission(id, dto, user?.id);
   }
 }
