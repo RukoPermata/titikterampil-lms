@@ -3,6 +3,7 @@ import {
   Inject,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { and, desc, eq, ilike, or, type SQL, sql } from 'drizzle-orm';
 import { DRIZZLE_DB } from '../../database/database.constants';
@@ -12,6 +13,7 @@ import {
   studentProfilesTable,
   usersTable,
 } from '../../database/schema';
+import { CbtService } from '../cbt/cbt.service';
 import { GradeEssayDto } from './dto/grade-essay.dto';
 import { QueryGradingDto } from './dto/query-grading.dto';
 
@@ -21,7 +23,10 @@ import { QueryGradingDto } from './dto/query-grading.dto';
  */
 @Injectable()
 export class GradingService {
-  constructor(@Inject(DRIZZLE_DB) private readonly db: DrizzleDB) {}
+  constructor(
+    @Inject(DRIZZLE_DB) private readonly db: DrizzleDB,
+    @Optional() private readonly cbtService?: CbtService,
+  ) {}
 
   /** Mengembalikan status kesiapan kerangka modul grading. */
   getModuleInfo() {
@@ -158,7 +163,7 @@ export class GradingService {
   }
 
   /** Menyimpan nilai esai dan catatan evaluasi pengajar (maksimal sesuai bobot soal). */
-  async gradeSubmission(id: string, dto: GradeEssayDto) {
+  async gradeSubmission(id: string, dto: GradeEssayDto, teacherId?: string) {
     const { data: existing } = await this.findOneSubmission(id);
 
     if (dto.score > existing.maxScore) {
@@ -174,12 +179,26 @@ export class GradingService {
         score: dto.score,
         feedback: dto.feedback?.trim() ?? '',
         status: 'Selesai',
-        gradedBy: dto.gradedBy ?? null,
+        gradedBy: teacherId ?? dto.gradedBy ?? null,
         gradedAt: now,
         updatedAt: now,
       })
       .where(eq(essaySubmissionsTable.id, id))
       .returning();
+
+    const questionNumber = Number(existing.questionId);
+    if (
+      this.cbtService &&
+      existing.attemptId &&
+      Number.isInteger(questionNumber) &&
+      questionNumber > 0
+    ) {
+      await this.cbtService.recordEssayScore(
+        existing.attemptId,
+        questionNumber,
+        dto.score,
+      );
+    }
 
     return {
       status: 'success',

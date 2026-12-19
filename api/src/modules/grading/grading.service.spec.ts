@@ -1,5 +1,6 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import type { DrizzleDB } from '../../database/database.module';
+import type { CbtService } from '../cbt/cbt.service';
 import { GradingService } from './grading.service';
 
 /** Helper mock untuk query select().from().innerJoin().where().limit(). */
@@ -180,5 +181,48 @@ describe('GradingService', () => {
 
     expect(result.status).toBe('success');
     expect(result.data.isMember).toBe(true);
+  });
+
+  it('menyinkronkan nilai esai ke cbtService saat attemptId dan questionId tersedia', async () => {
+    const existing = {
+      id: 'sub-uuid-2',
+      studentName: 'Siti Rahmawati',
+      attemptId: 'attempt-uuid-1',
+      questionId: '3',
+      maxScore: 20,
+      status: 'Perlu Dinilai',
+    };
+    const updatedRow = {
+      id: 'sub-uuid-2',
+      score: 17,
+      feedback: 'Cukup baik.',
+      status: 'Selesai',
+    };
+    const db = {
+      select: jest.fn().mockReturnValue(mockJoinWhereLimit([existing])),
+      update: jest.fn().mockReturnValue({
+        set: jest.fn().mockReturnValue({
+          where: jest.fn().mockReturnValue({
+            returning: jest.fn().mockResolvedValue([updatedRow]),
+          }),
+        }),
+      }),
+    } as unknown as DrizzleDB;
+    const cbtService = {
+      recordEssayScore: jest.fn().mockResolvedValue({}),
+    } as unknown as CbtService;
+
+    const service = new GradingService(db, cbtService);
+    await service.gradeSubmission(
+      'sub-uuid-2',
+      { score: 17, feedback: 'Cukup baik.' },
+      'teacher-uuid-1',
+    );
+
+    expect(cbtService.recordEssayScore).toHaveBeenCalledWith(
+      'attempt-uuid-1',
+      3,
+      17,
+    );
   });
 });
