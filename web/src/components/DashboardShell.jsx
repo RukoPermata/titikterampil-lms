@@ -40,8 +40,15 @@ export function DashboardShell({ role, children }) {
     );
   }
   // 2. Tampilkan petunjuk bila sesi kosong atau perannya tidak cocok.
+  // Izinkan pengajar mengakses Bank Soal (/admin/questions) sesuai FR-20 PRD.
+  const isTeacherQuestionBank =
+    role === 'admin' &&
+    user?.role === 'teacher' &&
+    (pathname === '/admin/questions' || pathname.startsWith('/admin/questions/'));
+  const activeRole = isTeacherQuestionBank ? 'teacher' : role;
+
   // TODO: Proteksi data di server ketika backend tersedia; guard ini hanya membatasi UI.
-  if (!user || user.role !== role) {
+  if (!user || (user.role !== role && !isTeacherQuestionBank)) {
     return (
       <main id="main" className="auth-page">
         <section className="panel">
@@ -55,8 +62,8 @@ export function DashboardShell({ role, children }) {
   }
 
   // 3. Hanya halaman utama yang menjadi menu; detail dibuka melalui modulnya.
-  const navigation = pages.filter((page) => page.role === role && !page.route.includes('[id]'));
-  const roleLabel = { student: 'SISWA', teacher: 'PENGAJAR', admin: 'ADMIN' }[role];
+  const navigation = pages.filter((page) => page.role === activeRole && !page.route.includes('[id]'));
+  const roleLabel = { student: 'SISWA', teacher: 'PENGAJAR', admin: 'ADMIN' }[activeRole];
 
   // 4. TODO: Tentukan penyorotan menu induk saat halaman detail sedang aktif.
   // 5. Render navigasi dan satu area konten utama yang konsisten.
@@ -72,7 +79,7 @@ export function DashboardShell({ role, children }) {
               aria-current={pathname === page.route ? 'page' : undefined}
               className={
                 pathname === page.route ||
-                (page.route !== `/${role}/dashboard` && pathname.startsWith(page.route + '/'))
+                (page.route !== `/${activeRole}/dashboard` && pathname.startsWith(page.route + '/'))
                   ? 'active'
                   : ''
               }
@@ -90,7 +97,7 @@ export function DashboardShell({ role, children }) {
       <div className="workspace">
         <header className="topbar">
           <span>Tahun ajaran 2026/2027</span>
-          <span>{user.name} · {role}</span>
+          <span>{user.name} · {activeRole}</span>
         </header>
         <main id="main">{children}</main>
       </div>
