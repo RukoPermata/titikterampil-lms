@@ -50,3 +50,6 @@ dist/
 # Private brief and meeting notes
 private/
 
+# Cache analisis knowledge-graph (bukan source proyek)
+.ua/
+
