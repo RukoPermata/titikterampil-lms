@@ -1,36 +1,8 @@
 services:
   web:
-    build: ./web
+    build: .
     restart: always
-    depends_on:
-      - api
-      - postgres
-      - cache
-
-  api:
-    build: ./api
-    restart: always
+    ports:
+      - '3000:3000'
     environment:
-      - PORT=4000
-      - DATABASE_URL=postgresql://titikterampil:titikterampil@postgres:5432/titikterampil
-      - FRONTEND_URL=http://localhost:3000
-    depends_on:
-      - postgres
-      - cache
-
-  postgres:
-    image: postgres
-    restart: always
-    environment:
-      - POSTGRES_PASSWORD=titikterampil
-      - POSTGRES_USER=titikterampil
-      - POSTGRES_DB=titikterampil
-    volumes:
-      - postgres_data:/var/lib/postgresql
-
-  cache:
-    image: valkey/valkey
-    restart: always
-
-volumes:
-  postgres_data:
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
